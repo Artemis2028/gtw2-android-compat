@@ -15,6 +15,8 @@ final class Cl extends com.badlogic.gdx.f.a.Cg {
             com.apollodevelopments.GNW.common.e.Ca ca2 = com.apollodevelopments.GNW.common.e.Ca.start;
             java.lang.Object[] objArr = new java.lang.Object[1];
             com.apollodevelopments.GNW.a.Cg cgB = com.apollodevelopments.GNW.c.Ck.b(this.a);
+            // Save the round setup (arsenal/alliances) into the game's slot and the autosave before the round starts.
+            com.apollodevelopments.GNW.saves.SaveSlots.saveCurrent(cgB);
             cgB.d = new java.util.ArrayList();
             if (com.apollodevelopments.GNW.b.e.Ca.a == null) {
                 com.apollodevelopments.GNW.b.e.Ca.a = new com.apollodevelopments.GNW.b.e.Ca();

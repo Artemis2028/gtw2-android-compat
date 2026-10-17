@@ -73,6 +73,8 @@ public final class Cai extends com.apollodevelopments.GNW.c.Ca {
                 ca4.b.a(new com.apollodevelopments.GNW.common.e.Cc(com.apollodevelopments.GNW.common.e.Ca.tutorial1, com.apollodevelopments.GNW.common.e.Ca.menu, new com.apollodevelopments.GNW.c.d.Ca(ca4)));
                 ca4.b.a(new com.apollodevelopments.GNW.common.e.Cc(com.apollodevelopments.GNW.common.e.Ca.gameOver, com.apollodevelopments.GNW.common.e.Ca.menu, new com.apollodevelopments.GNW.c.Caf(ca4)));
                 ca4.b.a(new com.apollodevelopments.GNW.common.e.Cc(com.apollodevelopments.GNW.common.e.Ca.settings, com.apollodevelopments.GNW.common.e.Ca.menu, new com.apollodevelopments.GNW.c.Cas(ca4)));
+                ca4.b.a(new com.apollodevelopments.GNW.common.e.Cc(com.apollodevelopments.GNW.common.e.Ca.slotsNew, com.apollodevelopments.GNW.common.e.Ca.menu, new com.apollodevelopments.GNW.c.SlotScreen(ca4, true)));
+                ca4.b.a(new com.apollodevelopments.GNW.common.e.Cc(com.apollodevelopments.GNW.common.e.Ca.slotsContinue, com.apollodevelopments.GNW.common.e.Ca.menu, new com.apollodevelopments.GNW.c.SlotScreen(ca4, false)));
                 this.e.a(com.apollodevelopments.GNW.common.e.Ca.menu, new java.lang.Object[0]);
                 return;
             }

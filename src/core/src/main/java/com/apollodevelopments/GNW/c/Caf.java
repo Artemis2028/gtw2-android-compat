@@ -97,25 +97,8 @@ public final class Caf extends com.apollodevelopments.GNW.c.Cb {
         while (it2.hasNext()) {
             it2.next().a();
         }
-        com.apollodevelopments.GNW.a.Cg cg2 = caf.p;
-        int i = 0;
-        for (com.apollodevelopments.GNW.a.Ci ci : cg2.b) {
-            com.apollodevelopments.GNW.Cc ccA = com.apollodevelopments.GNW.Cc.a();
-            ci.i.a(i + "." + ci.e.name(), ccA);
-            ccA.a("player." + i, ci.e.name());
-            java.lang.StringBuilder sb = new java.lang.StringBuilder();
-            for (com.apollodevelopments.GNW.b.Ca ca : ci.d) {
-                if (ca instanceof com.apollodevelopments.GNW.b.Cf) {
-                    sb.append(((com.apollodevelopments.GNW.b.Cf) ca).e).append(",");
-                }
-            }
-            ccA.a("player." + i + ".country", sb.toString());
-            ccA.a("player." + i, ci.e.name());
-            ccA.b();
-            i++;
-        }
-        com.apollodevelopments.GNW.Cc.a().a("defcon", cg2.c);
-        com.apollodevelopments.GNW.Cc.a().b();
+        // Original save point (end of round): now the selected slot + the autosave slot.
+        com.apollodevelopments.GNW.saves.SaveSlots.saveCurrent(caf.p);
         caf.e.a(com.apollodevelopments.GNW.common.e.Ca.game2, caf.p);
     }
 }
