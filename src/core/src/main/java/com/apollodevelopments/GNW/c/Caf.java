@@ -98,7 +98,7 @@ public final class Caf extends com.apollodevelopments.GNW.c.Cb {
             it2.next().a();
         }
         // Original save point (end of round): now the selected slot + the autosave slot.
-        com.apollodevelopments.GNW.saves.SaveSlots.saveRoundEnd(caf.p);
+        com.apollodevelopments.GNW.saves.SaveSlots.saveCurrent(caf.p);
         caf.e.a(com.apollodevelopments.GNW.common.e.Ca.game2, caf.p);
     }
 }
