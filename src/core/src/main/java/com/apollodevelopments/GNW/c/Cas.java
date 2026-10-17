@@ -32,11 +32,7 @@ public final class Cas extends com.apollodevelopments.GNW.c.Cb {
         ce.c(cc).m().h().i().d(30.0f);
         ce.i();
         com.badlogic.gdx.f.a.a.Cc cc2 = new com.badlogic.gdx.f.a.a.Cc("", ia2);
-        if (com.apollodevelopments.GNW.Cb.b().a()) {
-            cc2.a("Level: EASY");
-        } else {
-            cc2.a("Level: HARD");
-        }
+        cc2.a("Level: " + com.apollodevelopments.GNW.Cb.b().d().name());
         cc2.a(new com.apollodevelopments.GNW.c.Cau(this, cc2));
         ce.c(cc2).m().h().i().d(30.0f);
         ce.i();
