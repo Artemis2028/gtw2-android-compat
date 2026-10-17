@@ -1,0 +1,107 @@
+package com.apollodevelopments.GNW.a;
+
+/* loaded from: classes.dex */
+public class Cg {
+    public java.util.List<com.apollodevelopments.GNW.b.d.Cb> a;
+    public java.util.List<com.apollodevelopments.GNW.a.Ci> b = new java.util.ArrayList();
+    public int c;
+    public java.util.List<java.lang.String> d;
+
+    public final void a(com.apollodevelopments.GNW.a.Ci ci) {
+        this.b.add(ci);
+    }
+
+    public final com.apollodevelopments.GNW.a.Ci a() {
+        return this.b.get(0);
+    }
+
+    public final com.apollodevelopments.GNW.a.Ci b() {
+        return this.b.get(1);
+    }
+
+    public final void c() {
+        java.util.ArrayList arrayList = new java.util.ArrayList();
+        com.apollodevelopments.GNW.b.d.Cm cm = new com.apollodevelopments.GNW.b.d.Cm();
+        arrayList.add(new com.apollodevelopments.GNW.b.d.Cg());
+        arrayList.add(cm);
+        arrayList.add(new com.apollodevelopments.GNW.b.d.Ce());
+        arrayList.add(new com.apollodevelopments.GNW.b.d.Cd());
+        arrayList.add(new com.apollodevelopments.GNW.b.d.Co(cm));
+        arrayList.add(new com.apollodevelopments.GNW.b.d.Cq(cm));
+        arrayList.add(new com.apollodevelopments.GNW.b.d.Cf(cm));
+        arrayList.add(new com.apollodevelopments.GNW.b.d.Ci());
+        this.a = arrayList;
+    }
+
+    public static com.apollodevelopments.GNW.b.Cf.Ib a(com.apollodevelopments.GNW.a.Ci.Ia ia) {
+        try {
+            return com.apollodevelopments.GNW.b.Cf.Ib.valueOf(ia.name().toLowerCase());
+        } catch (java.lang.Exception e) {
+            switch (com.apollodevelopments.GNW.a.Ch.a[ia.ordinal()]) {
+                case 1:
+                    return com.apollodevelopments.GNW.b.Cf.Ib.usa;
+                case 2:
+                    return com.apollodevelopments.GNW.b.Cf.Ib.russia;
+                case 3:
+                    return com.apollodevelopments.GNW.b.Cf.Ib.china;
+                default:
+                    return null;
+            }
+        }
+    }
+
+    public final com.apollodevelopments.GNW.a.Ci a(com.apollodevelopments.GNW.a.Ci.Ia ia, com.apollodevelopments.GNW.b.Cf.Ib ib, boolean z) {
+        com.apollodevelopments.GNW.a.Ci ca;
+        if (z) {
+            ca = new com.apollodevelopments.GNW.a.Cf();
+        } else {
+            ca = new com.apollodevelopments.GNW.a.Ca();
+        }
+        ca.e = ia;
+        java.lang.String strName = ib.name();
+        com.apollodevelopments.GNW.b.Cf cf = new com.apollodevelopments.GNW.b.Cf();
+        cf.c = ia;
+        cf.e = strName;
+        ca.c(cf);
+        a(ca);
+        return ca;
+    }
+
+    public final boolean e() {
+        return a().f() + (-1) < this.c;
+    }
+
+    public final void d() {
+        for (com.apollodevelopments.GNW.a.Ci ci : this.b) {
+            if (ci instanceof com.apollodevelopments.GNW.a.Ca) {
+                for (com.apollodevelopments.GNW.a.Ci ci2 : this.b) {
+                    if (ci != ci2) {
+                        com.apollodevelopments.GNW.a.Ca ca = (com.apollodevelopments.GNW.a.Ca) ci;
+                        com.apollodevelopments.GNW.b.Ce ceD = ci2.d();
+                        if (ceD != null) {
+                            for (com.apollodevelopments.GNW.b.Ca ca2 : ca.d) {
+                                if (ca2 instanceof com.apollodevelopments.GNW.b.Cb) {
+                                    ca.b.add(new com.apollodevelopments.GNW.a.Cd((com.apollodevelopments.GNW.b.Cb) ca2, ceD));
+                                }
+                            }
+                            java.util.Collections.sort(ca.b);
+                        }
+                        for (com.apollodevelopments.GNW.b.Ca ca3 : ca.d) {
+                            if (ca3 instanceof com.apollodevelopments.GNW.b.Cb) {
+                                for (com.apollodevelopments.GNW.b.Ca ca4 : ci2.d) {
+                                    if (!(ca4 instanceof com.apollodevelopments.GNW.b.Cf)) {
+                                        ca.a.add(new com.apollodevelopments.GNW.a.Cd((com.apollodevelopments.GNW.b.Cb) ca3, ca4));
+                                    }
+                                }
+                            }
+                        }
+                        java.util.Collections.sort(ca.a);
+                        if (com.apollodevelopments.GNW.Cb.b().a()) {
+                            java.util.Collections.shuffle(ca.a);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
