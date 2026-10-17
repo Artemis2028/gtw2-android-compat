@@ -64,6 +64,22 @@ public final class Cc {
         arrayList6.add(com.apollodevelopments.GNW.b.Cf.Ib.russia);
         map3.put(9, arrayList6);
         this.b.put(ia3, map3);
+        for (com.apollodevelopments.GNW.a.Ci.Ia added : new com.apollodevelopments.GNW.a.Ci.Ia[]{com.apollodevelopments.GNW.a.Ci.Ia.EUROPE, com.apollodevelopments.GNW.a.Ci.Ia.AFRICA, com.apollodevelopments.GNW.a.Ci.Ia.SOUTH_AMERICA}) {
+            java.util.HashMap map4 = new java.util.HashMap();
+            java.util.ArrayList arrayList7 = new java.util.ArrayList();
+            for (com.apollodevelopments.GNW.b.Cf.Ib ib4 : com.apollodevelopments.GNW.b.Cf.Ib.values()) {
+                if (!b(ib4) && ib4 != com.apollodevelopments.GNW.nations.Nations.home(added)) {
+                    arrayList7.add(ib4);
+                }
+            }
+            map4.put(0, arrayList7);
+            java.util.ArrayList arrayList8 = new java.util.ArrayList();
+            arrayList8.add(com.apollodevelopments.GNW.b.Cf.Ib.usa);
+            arrayList8.add(com.apollodevelopments.GNW.b.Cf.Ib.russia);
+            arrayList8.add(com.apollodevelopments.GNW.b.Cf.Ib.china);
+            map4.put(9, arrayList8);
+            this.b.put(added, map4);
+        }
     }
 
     public final java.util.List<com.apollodevelopments.GNW.b.Cf.Ib> a(com.apollodevelopments.GNW.a.Ci.Ia ia, int i) {

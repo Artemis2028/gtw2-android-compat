@@ -115,7 +115,7 @@ public final class Cb {
     }
 
     public final void a(com.apollodevelopments.GNW.b.Cf cf) {
-        com.apollodevelopments.GNW.b.Cf.Ia iaA = com.apollodevelopments.GNW.b.e.Cc.a(com.apollodevelopments.GNW.b.Cf.Ib.valueOf(cf.e));
+        com.apollodevelopments.GNW.b.Cf.Ia iaA = com.apollodevelopments.GNW.nations.Nations.stats(cf);
         this.a += iaA.c;
         this.f.a(this.a * 5);
         this.b += iaA.a;

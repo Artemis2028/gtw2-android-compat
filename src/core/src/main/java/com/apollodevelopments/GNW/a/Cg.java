@@ -34,20 +34,7 @@ public class Cg {
     }
 
     public static com.apollodevelopments.GNW.b.Cf.Ib a(com.apollodevelopments.GNW.a.Ci.Ia ia) {
-        try {
-            return com.apollodevelopments.GNW.b.Cf.Ib.valueOf(ia.name().toLowerCase());
-        } catch (java.lang.Exception e) {
-            switch (com.apollodevelopments.GNW.a.Ch.a[ia.ordinal()]) {
-                case 1:
-                    return com.apollodevelopments.GNW.b.Cf.Ib.usa;
-                case 2:
-                    return com.apollodevelopments.GNW.b.Cf.Ib.russia;
-                case 3:
-                    return com.apollodevelopments.GNW.b.Cf.Ib.china;
-                default:
-                    return null;
-            }
-        }
+        return com.apollodevelopments.GNW.nations.Nations.home(ia);
     }
 
     public final com.apollodevelopments.GNW.a.Ci a(com.apollodevelopments.GNW.a.Ci.Ia ia, com.apollodevelopments.GNW.b.Cf.Ib ib, boolean z) {

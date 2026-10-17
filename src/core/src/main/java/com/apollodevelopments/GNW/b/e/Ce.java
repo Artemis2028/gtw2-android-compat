@@ -33,8 +33,9 @@ public final class Ce {
         for (com.apollodevelopments.GNW.b.Cf cf : listE) {
             java.util.List<com.badlogic.gdx.math.Cl> listA = cg.a(com.apollodevelopments.GNW.b.Cf.Ib.valueOf(cf.e));
             java.util.Collections.shuffle(listA);
+            int iReal = a(cf, ci, (java.util.Iterator<java.lang.Integer>) it, listA);
             java.util.Iterator<com.badlogic.gdx.math.Cl> it2 = listA.iterator();
-            a(cf, ci, (java.util.Iterator<java.lang.Integer>) it, it2);
+            a(cf, ci, (java.util.Iterator<java.lang.Integer>) it, it2, iReal);
             arrayList2.add(it2);
         }
         com.apollodevelopments.GNW.a.Cb cb = ci.i;
@@ -114,8 +115,34 @@ public final class Ce {
         return arrayList;
     }
 
-    private static void a(com.apollodevelopments.GNW.b.Cf cf, com.apollodevelopments.GNW.a.Ci ci, java.util.Iterator<java.lang.Integer> it, java.util.Iterator<com.badlogic.gdx.math.Cl> it2) {
-        int i = com.apollodevelopments.GNW.b.e.Cc.a(com.apollodevelopments.GNW.b.Cf.Ib.valueOf(cf.e)).c;
+    /**
+     * Places a new side's real cities (Nations.homeCities) at their map positions and removes the
+     * grid slots they cover, so silos/bases don't stack on them. Returns how many were placed.
+     */
+    private static int a(com.apollodevelopments.GNW.b.Cf cf, com.apollodevelopments.GNW.a.Ci ci, java.util.Iterator<java.lang.Integer> it, java.util.List<com.badlogic.gdx.math.Cl> grid) {
+        int count = com.apollodevelopments.GNW.nations.Nations.stats(cf).c;
+        int placed = 0;
+        for (com.apollodevelopments.GNW.nations.Nations.City city : com.apollodevelopments.GNW.nations.Nations.homeCities(cf)) {
+            if (placed >= count || !it.hasNext()) {
+                break;
+            }
+            ci.c(com.apollodevelopments.GNW.b.b.Ca.a(new com.badlogic.gdx.math.Cl(city.x, 0.0f, city.z), ci.e, it.next().intValue()));
+            placed++;
+            java.util.Iterator<com.badlogic.gdx.math.Cl> g = grid.iterator();
+            while (g.hasNext()) {
+                com.badlogic.gdx.math.Cl p = g.next();
+                float dx = p.a - city.x;
+                float dz = p.c - city.z;
+                if ((dx * dx) + (dz * dz) < 1600.0f) {
+                    g.remove();
+                }
+            }
+        }
+        return placed;
+    }
+
+    private static void a(com.apollodevelopments.GNW.b.Cf cf, com.apollodevelopments.GNW.a.Ci ci, java.util.Iterator<java.lang.Integer> it, java.util.Iterator<com.badlogic.gdx.math.Cl> it2, int alreadyPlaced) {
+        int i = com.apollodevelopments.GNW.nations.Nations.stats(cf).c - alreadyPlaced;
         for (int i2 = 0; i2 < i; i2++) {
             if (it2.hasNext()) {
                 ci.c(com.apollodevelopments.GNW.b.b.Ca.a(it2.next(), ci.e, it.next().intValue()));

@@ -17,7 +17,12 @@ public class Ci {
     public enum Ia {
         USA,
         RUSSIA,
-        CHINA
+        CHINA,
+        // Added sides (see com.apollodevelopments.GNW.nations.Nations). Appended so the
+        // ordinals of the original three stay unchanged; saves store name().
+        EUROPE,
+        AFRICA,
+        SOUTH_AMERICA
     }
 
     public void a() {
@@ -40,7 +45,7 @@ public class Ci {
         this.g = 0;
         this.h = 0;
         for (com.apollodevelopments.GNW.b.Ca ca2 : this.d) {
-            if ((ca2 instanceof com.apollodevelopments.GNW.b.Cf) && !this.e.name().equalsIgnoreCase(((com.apollodevelopments.GNW.b.Cf) ca2).e)) {
+            if ((ca2 instanceof com.apollodevelopments.GNW.b.Cf) && !com.apollodevelopments.GNW.nations.Nations.isHome(this.e, ((com.apollodevelopments.GNW.b.Cf) ca2).e)) {
                 this.a += 2;
             }
         }
@@ -66,7 +71,7 @@ public class Ci {
             this.h = (((com.apollodevelopments.GNW.b.Ci) ca).f * ((com.apollodevelopments.GNW.b.Cb) ((com.apollodevelopments.GNW.b.Ci) ca)).e) + this.h;
             return;
         }
-        if ((ca instanceof com.apollodevelopments.GNW.b.Cf) && !this.e.name().equalsIgnoreCase(((com.apollodevelopments.GNW.b.Cf) ca).e)) {
+        if ((ca instanceof com.apollodevelopments.GNW.b.Cf) && !com.apollodevelopments.GNW.nations.Nations.isHome(this.e, ((com.apollodevelopments.GNW.b.Cf) ca).e)) {
             this.a += 2;
             ((com.apollodevelopments.GNW.b.Cf) ca).c = this.e;
             this.i.a((com.apollodevelopments.GNW.b.Cf) ca);

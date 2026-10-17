@@ -81,7 +81,7 @@ public final class Cp extends com.apollodevelopments.GNW.c.Cb {
             java.util.Iterator<com.apollodevelopments.GNW.b.Cf.Ib> it = this.p.a(this.q.a().e, this.q.c).iterator();
             while (it.hasNext()) {
                 com.apollodevelopments.GNW.b.Cf cf = com.apollodevelopments.GNW.b.a.Ca.a().b().get(it.next().name());
-                if ((this.r >= this.q.c || this.q.a().d.contains(cf) || this.q.b().d.contains(cf) || cf.e.equalsIgnoreCase(this.q.b().e.name())) ? false : true) {
+                if ((this.r >= this.q.c || this.q.a().d.contains(cf) || this.q.b().d.contains(cf) || com.apollodevelopments.GNW.nations.Nations.isHome(this.q.b().e, cf.e)) ? false : true) {
                     com.apollodevelopments.GNW.c.a.Ce ce2 = new com.apollodevelopments.GNW.c.a.Ce(cf, com.apollodevelopments.GNW.b.e.Cg.s37, com.apollodevelopments.GNW.b.e.Cg.s37.h);
                     com.apollodevelopments.GNW.common.c.a.a.Cc cc2 = cf.f;
                     float f = (cc2.a.a * c) / 2880.0f;
