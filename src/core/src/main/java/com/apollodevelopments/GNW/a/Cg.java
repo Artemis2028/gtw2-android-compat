@@ -50,6 +50,12 @@ public class Cg {
         cf.c = ia;
         cf.e = strName;
         ca.c(cf);
+        for (com.apollodevelopments.GNW.b.Cf.Ib extra : com.apollodevelopments.GNW.nations.Nations.extraHomes(ia)) {
+            com.apollodevelopments.GNW.b.Cf more = new com.apollodevelopments.GNW.b.Cf();
+            more.c = ia;
+            more.e = extra.name();
+            ca.c(more);
+        }
         a(ca);
         return ca;
     }
