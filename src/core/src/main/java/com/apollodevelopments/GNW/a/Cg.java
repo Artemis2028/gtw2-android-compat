@@ -56,8 +56,38 @@ public class Cg {
             more.e = extra.name();
             ca.c(more);
         }
+        if (z) {
+            releaseMap();                            // new game: the player side is created first
+        }
+        claimOnMap(ia, ib);
+        for (com.apollodevelopments.GNW.b.Cf.Ib extra : com.apollodevelopments.GNW.nations.Nations.extraHomes(ia)) {
+            claimOnMap(ia, extra);
+        }
         a(ca);
         return ca;
+    }
+
+    private static void releaseMap() {
+        java.util.Map<java.lang.String, com.apollodevelopments.GNW.b.Cf> map = com.apollodevelopments.GNW.b.a.Ca.a().loadedRegions();
+        if (map != null) {
+            for (com.apollodevelopments.GNW.b.Cf cf : map.values()) {
+                cf.c = null;
+            }
+        }
+    }
+
+    /**
+     * Marks the map's own region object as owned, as loading a saved game does (a/Ci.a). The AI
+     * picks allies only among map regions with no owner (b/e/Ca); original homes are left out of
+     * every alliance table, but extra homes (chile, alaska) are not, so without this the AI
+     * opponent could take a region the other side starts with.
+     */
+    private static void claimOnMap(com.apollodevelopments.GNW.a.Ci.Ia ia, com.apollodevelopments.GNW.b.Cf.Ib region) {
+        java.util.Map<java.lang.String, com.apollodevelopments.GNW.b.Cf> map = com.apollodevelopments.GNW.b.a.Ca.a().loadedRegions();
+        com.apollodevelopments.GNW.b.Cf onMap = map == null ? null : map.get(region.name());
+        if (onMap != null) {
+            onMap.c = ia;
+        }
     }
 
     public final boolean e() {
