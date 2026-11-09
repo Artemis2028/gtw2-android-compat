@@ -182,11 +182,6 @@ public abstract class Cb implements com.apollodevelopments.GNW.b.c.Ca {
             }
             this.a.remove(next);
         }
-        com.apollodevelopments.GNW.b.d.Cp.Ia ia = com.apollodevelopments.GNW.b.d.Cp.Ia.impact_ogg;
-        com.apollodevelopments.GNW.b.d.Cp cp = this.e;
-        if (!cp.c || !cp.b.containsKey(ia)) {
-            return;
-        }
-        cp.b.get(ia).a(1.0f);
+        com.apollodevelopments.GNW.b.d.Cp.playImpact();
     }
 }
