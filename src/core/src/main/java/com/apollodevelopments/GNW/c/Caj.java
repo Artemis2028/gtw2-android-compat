@@ -83,11 +83,25 @@ public final class Caj extends com.apollodevelopments.GNW.c.Ca implements com.ap
         this.l.a(this.m);
     }
 
-    /** Builds the Pause button (stage u, shown while running) and the Resume / Quit overlay (stage t, shown while paused). */
+    /** Builds the Pause and 1x/2x/4x buttons (stage u, shown while running) and the Resume / Quit overlay (stage t, shown while paused). */
     private void e() {
         this.u.d();
         com.badlogic.gdx.f.a.a.Ce hud = new com.badlogic.gdx.f.a.a.Ce();
         hud.J = true;
+        final com.apollodevelopments.GNW.c.a.Cc speedButton = new com.apollodevelopments.GNW.c.a.Cc(
+                com.apollodevelopments.GNW.c.BattleHudLayout.SPEED_WIDTH,
+                com.apollodevelopments.GNW.c.BattleHudLayout.SPEED_HEIGHT,
+                pause().speedLabel(),
+                com.apollodevelopments.GNW.b.e.Cg.s73, com.apollodevelopments.GNW.b.e.Cg.s30.h);
+        speedButton.a(new com.badlogic.gdx.f.a.Cg() {
+            @Override public final boolean a() {
+                com.apollodevelopments.GNW.c.Caj.this.pause().cycleSpeed();
+                speedButton.setCaption(com.apollodevelopments.GNW.c.Caj.this.pause().speedLabel());
+                return true;
+            }
+        });
+        hud.c(speedButton).l().i().e(10.0f)
+                .g(com.apollodevelopments.GNW.c.BattleHudLayout.PAD);
         com.apollodevelopments.GNW.c.a.Cc pauseButton = new com.apollodevelopments.GNW.c.a.Cc(
                 com.apollodevelopments.GNW.c.BattleHudLayout.PAUSE_WIDTH,
                 com.apollodevelopments.GNW.c.BattleHudLayout.PAUSE_HEIGHT,
