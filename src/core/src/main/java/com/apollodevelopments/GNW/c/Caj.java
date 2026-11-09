@@ -88,7 +88,10 @@ public final class Caj extends com.apollodevelopments.GNW.c.Ca implements com.ap
         this.u.d();
         com.badlogic.gdx.f.a.a.Ce hud = new com.badlogic.gdx.f.a.a.Ce();
         hud.J = true;
-        com.apollodevelopments.GNW.c.a.Cc pauseButton = new com.apollodevelopments.GNW.c.a.Cc(160, 100, "Pause",
+        com.apollodevelopments.GNW.c.a.Cc pauseButton = new com.apollodevelopments.GNW.c.a.Cc(
+                com.apollodevelopments.GNW.c.BattleHudLayout.PAUSE_WIDTH,
+                com.apollodevelopments.GNW.c.BattleHudLayout.PAUSE_HEIGHT,
+                "Pause",
                 com.apollodevelopments.GNW.b.e.Cg.s73, com.apollodevelopments.GNW.b.e.Cg.s30.h);
         pauseButton.a(new com.badlogic.gdx.f.a.Cg() {
             @Override public final boolean a() {
@@ -96,7 +99,9 @@ public final class Caj extends com.apollodevelopments.GNW.c.Ca implements com.ap
                 return true;
             }
         });
-        hud.c(pauseButton).m().l().i().e(20.0f).g(20.0f);
+        hud.c(pauseButton).m().l().i()
+                .e(com.apollodevelopments.GNW.c.BattleHudLayout.PAD)
+                .g(com.apollodevelopments.GNW.c.BattleHudLayout.PAD);
         addAiOffLabel(hud);
         this.u.a(hud);
 
@@ -268,7 +273,13 @@ public final class Caj extends com.apollodevelopments.GNW.c.Ca implements com.ap
 
     @Override // com.badlogic.gdx.Co
     public final void a(int i, int i2) {
-        this.t.b.a(i, i2);
+        // Both stages: historically only the overlay (t) was resized, so the running HUD
+        // (u, Pause button) kept an un-updated viewport and was never drawn or hittable.
+        for (com.badlogic.gdx.f.a.Ci stage : com.apollodevelopments.GNW.c.BattleHudLayout.stagesToResize(this.t, this.u)) {
+            if (stage != null && stage.b != null) {
+                stage.b.a(i, i2);
+            }
+        }
     }
 
     @Override // com.badlogic.gdx.Co
