@@ -111,38 +111,12 @@ public abstract class Cb implements com.apollodevelopments.GNW.b.c.Ca {
         com.badlogic.gdx.graphics.a.Cj cjA;
         com.badlogic.gdx.graphics.a.Cj cjA2;
         com.apollodevelopments.GNW.b.Ca ca2 = (com.apollodevelopments.GNW.b.Ca) cg.g;
-        switch (com.apollodevelopments.GNW.b.d.Cc.a[ca2.c.ordinal()]) {
-            case 1:
-                cjA = ca.a(com.apollodevelopments.GNW.d.Ca.Ia.usaMapObject);
-                break;
-            case 2:
-                cjA = ca.a(com.apollodevelopments.GNW.d.Ca.Ia.russiaMapObject);
-                break;
-            case 3:
-                cjA = ca.a(com.apollodevelopments.GNW.d.Ca.Ia.chinaMapObject);
-                break;
-            default:
-                cjA = ca.a(com.apollodevelopments.GNW.d.Ca.Ia.defaultMapObject);
-                break;
-        }
+        cjA = ca.a(com.apollodevelopments.GNW.nations.Nations.mapObject(ca2.c, false));
         if (ca2 instanceof com.apollodevelopments.GNW.b.Ci) {
             com.apollodevelopments.GNW.b.Ci ci = (com.apollodevelopments.GNW.b.Ci) ca2;
             if (ci.i) {
                 if (((com.apollodevelopments.GNW.b.Cb) ci).e == 0) {
-                    switch (com.apollodevelopments.GNW.b.d.Cc.a[ca2.c.ordinal()]) {
-                        case 1:
-                            cjA2 = ca.a(com.apollodevelopments.GNW.d.Ca.Ia.usaInactiveMapObject);
-                            break;
-                        case 2:
-                            cjA2 = ca.a(com.apollodevelopments.GNW.d.Ca.Ia.russiaInactiveMapObject);
-                            break;
-                        case 3:
-                            cjA2 = ca.a(com.apollodevelopments.GNW.d.Ca.Ia.chinaInactiveMapObject);
-                            break;
-                        default:
-                            cjA2 = ca.a(com.apollodevelopments.GNW.d.Ca.Ia.defaultMapObject);
-                            break;
-                    }
+                    cjA2 = ca.a(com.apollodevelopments.GNW.nations.Nations.mapObject(ca2.c, true));
                     cjA = cjA2;
                 }
             }
@@ -208,11 +182,6 @@ public abstract class Cb implements com.apollodevelopments.GNW.b.c.Ca {
             }
             this.a.remove(next);
         }
-        com.apollodevelopments.GNW.b.d.Cp.Ia ia = com.apollodevelopments.GNW.b.d.Cp.Ia.impact_ogg;
-        com.apollodevelopments.GNW.b.d.Cp cp = this.e;
-        if (!cp.c || !cp.b.containsKey(ia)) {
-            return;
-        }
-        cp.b.get(ia).a(1.0f);
+        com.apollodevelopments.GNW.b.d.Cp.playImpact();
     }
 }

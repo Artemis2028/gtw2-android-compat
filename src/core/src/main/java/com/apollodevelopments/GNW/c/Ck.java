@@ -61,7 +61,7 @@ public final class Ck extends com.apollodevelopments.GNW.c.Cb {
                 return;
             }
             com.apollodevelopments.GNW.a.Ci next = it.next();
-            strValueOf = str == null ? java.lang.String.valueOf(next.e) : str + " vs " + next.e;
+            strValueOf = str == null ? com.apollodevelopments.GNW.nations.Nations.displayName(next.e) : str + " vs " + com.apollodevelopments.GNW.nations.Nations.displayName(next.e);
         }
     }
 

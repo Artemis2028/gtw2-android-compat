@@ -47,15 +47,7 @@ public final class Cg extends com.apollodevelopments.GNW.b.d.Cb {
         if (this.a != null) {
             for (com.badlogic.gdx.graphics.a.Cg cg : this.a) {
                 com.apollodevelopments.GNW.b.Cf cf2 = (com.apollodevelopments.GNW.b.Cf) cg.g;
-                if (com.apollodevelopments.GNW.a.Ci.Ia.RUSSIA.equals(cf2.c)) {
-                    cf.a(cg, ca.a(com.apollodevelopments.GNW.d.Ca.Ia.russiaBorder));
-                } else if (com.apollodevelopments.GNW.a.Ci.Ia.USA.equals(cf2.c)) {
-                    cf.a(cg, ca.a(com.apollodevelopments.GNW.d.Ca.Ia.usaBorder));
-                } else if (com.apollodevelopments.GNW.a.Ci.Ia.CHINA.equals(cf2.c)) {
-                    cf.a(cg, ca.a(com.apollodevelopments.GNW.d.Ca.Ia.chinaBorder));
-                } else {
-                    cf.a(cg, ca.a(com.apollodevelopments.GNW.d.Ca.Ia.defaultBorder));
-                }
+                cf.a(cg, ca.a(com.apollodevelopments.GNW.nations.Nations.border(cf2.c)));
             }
         }
     }

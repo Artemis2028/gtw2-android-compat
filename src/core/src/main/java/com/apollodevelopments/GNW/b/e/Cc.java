@@ -64,6 +64,22 @@ public final class Cc {
         arrayList6.add(com.apollodevelopments.GNW.b.Cf.Ib.russia);
         map3.put(9, arrayList6);
         this.b.put(ia3, map3);
+        for (com.apollodevelopments.GNW.a.Ci.Ia added : new com.apollodevelopments.GNW.a.Ci.Ia[]{com.apollodevelopments.GNW.a.Ci.Ia.EUROPE, com.apollodevelopments.GNW.a.Ci.Ia.AFRICA, com.apollodevelopments.GNW.a.Ci.Ia.SOUTH_AMERICA}) {
+            java.util.HashMap map4 = new java.util.HashMap();
+            java.util.ArrayList arrayList7 = new java.util.ArrayList();
+            for (com.apollodevelopments.GNW.b.Cf.Ib ib4 : com.apollodevelopments.GNW.b.Cf.Ib.values()) {
+                if (!b(ib4) && !com.apollodevelopments.GNW.nations.Nations.isHome(added, ib4.name())) {
+                    arrayList7.add(ib4);
+                }
+            }
+            map4.put(0, arrayList7);
+            java.util.ArrayList arrayList8 = new java.util.ArrayList();
+            arrayList8.add(com.apollodevelopments.GNW.b.Cf.Ib.usa);
+            arrayList8.add(com.apollodevelopments.GNW.b.Cf.Ib.russia);
+            arrayList8.add(com.apollodevelopments.GNW.b.Cf.Ib.china);
+            map4.put(9, arrayList8);
+            this.b.put(added, map4);
+        }
     }
 
     public final java.util.List<com.apollodevelopments.GNW.b.Cf.Ib> a(com.apollodevelopments.GNW.a.Ci.Ia ia, int i) {
@@ -94,20 +110,20 @@ public final class Cc {
                 return new com.apollodevelopments.GNW.b.Cf.Ia(0, 27, 0);
             case europe:
                 return new com.apollodevelopments.GNW.b.Cf.Ia(30, 25, 5);
+            case easteurope:
+                return new com.apollodevelopments.GNW.b.Cf.Ia(25, 22, 5);
             case brazil:
                 return new com.apollodevelopments.GNW.b.Cf.Ia(20, 24, 5);
             case chile:
                 return new com.apollodevelopments.GNW.b.Cf.Ia(15, 20, 3);
             case sahara:
                 return new com.apollodevelopments.GNW.b.Cf.Ia(20, 24, 3);
-            case egipt:
+            case egypt:
                 return new com.apollodevelopments.GNW.b.Cf.Ia(20, 24, 4);
             case africa:
                 return new com.apollodevelopments.GNW.b.Cf.Ia(30, 40, 3);
             case middleeast:
                 return new com.apollodevelopments.GNW.b.Cf.Ia(10, 13, 3);
-            case kazakhstan:
-                return new com.apollodevelopments.GNW.b.Cf.Ia(8, 9, 2);
             case india:
                 return new com.apollodevelopments.GNW.b.Cf.Ia(30, 29, 5);
             case indonesia:
@@ -116,8 +132,8 @@ public final class Cc {
                 return new com.apollodevelopments.GNW.b.Cf.Ia(15, 24, 3);
             case cuba:
                 return new com.apollodevelopments.GNW.b.Cf.Ia(2, 1, 1);
-            case japan:
-                return new com.apollodevelopments.GNW.b.Cf.Ia(4, 3, 1);
+            case pacific:
+                return new com.apollodevelopments.GNW.b.Cf.Ia(15, 14, 3);
             default:
                 throw new java.lang.IllegalArgumentException("no countrytype defined");
         }

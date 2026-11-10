@@ -81,7 +81,7 @@ public final class Cp extends com.apollodevelopments.GNW.c.Cb {
             java.util.Iterator<com.apollodevelopments.GNW.b.Cf.Ib> it = this.p.a(this.q.a().e, this.q.c).iterator();
             while (it.hasNext()) {
                 com.apollodevelopments.GNW.b.Cf cf = com.apollodevelopments.GNW.b.a.Ca.a().b().get(it.next().name());
-                if ((this.r >= this.q.c || this.q.a().d.contains(cf) || this.q.b().d.contains(cf) || cf.e.equalsIgnoreCase(this.q.b().e.name())) ? false : true) {
+                if ((this.r >= this.q.c || this.q.a().d.contains(cf) || this.q.b().d.contains(cf) || com.apollodevelopments.GNW.nations.Nations.isHome(this.q.b().e, cf.e)) ? false : true) {
                     com.apollodevelopments.GNW.c.a.Ce ce2 = new com.apollodevelopments.GNW.c.a.Ce(cf, com.apollodevelopments.GNW.b.e.Cg.s37, com.apollodevelopments.GNW.b.e.Cg.s37.h);
                     com.apollodevelopments.GNW.common.c.a.a.Cc cc2 = cf.f;
                     float f = (cc2.a.a * c) / 2880.0f;
@@ -116,19 +116,22 @@ public final class Cp extends com.apollodevelopments.GNW.c.Cb {
         this.o.a();
     }
 
+    // Alliance map render. jadx dropped the inner loop's exit (original smali: hasNext()==false
+    // -> next region), leaving `while (true) { if (it.hasNext()) ... }`, which spun forever on the
+    // render thread once the sides were exhausted: the Alliance screen froze (all sides). The owner
+    // lookup is a bounded helper (nations.AllianceMap) so this cannot loop again.
     private void a(boolean z) {
         for (com.badlogic.gdx.graphics.a.Cg cg : this.s) {
             com.apollodevelopments.GNW.b.Cf cf = (com.apollodevelopments.GNW.b.Cf) cg.g;
-            java.util.Iterator<com.apollodevelopments.GNW.a.Ci> it = this.q.b.iterator();
-            while (true) {
-                if (it.hasNext()) {
-                    com.apollodevelopments.GNW.a.Ci next = it.next();
-                    if (z && next.d.contains(cf)) {
-                        this.j.a(cg, com.apollodevelopments.GNW.c.b.Ca.a(next.e, this.k));
-                        break;
-                    } else if (!z) {
-                        this.j.a(cg, this.k.a(com.apollodevelopments.GNW.d.Ca.Ia.defaultBorder));
-                    }
+            if (z) {
+                com.apollodevelopments.GNW.a.Ci owner = com.apollodevelopments.GNW.nations.AllianceMap.owner(cf, this.q.b);
+                if (owner != null) {
+                    this.j.a(cg, com.apollodevelopments.GNW.c.b.Ca.a(owner.e, this.k));
+                }
+            } else {
+                // the original draws the neutral border once per side
+                for (int n = 0; n < this.q.b.size(); n++) {
+                    this.j.a(cg, this.k.a(com.apollodevelopments.GNW.d.Ca.Ia.defaultBorder));
                 }
             }
         }

@@ -76,34 +76,59 @@ public final class Ca {
         this.f = new java.util.HashMap();
         try {
             com.apollodevelopments.GNW.common.c.a.a.Cd cdA = new com.apollodevelopments.GNW.common.c.a.Ca().a("world.svg");
-            java.util.Map<java.lang.String, com.apollodevelopments.GNW.common.c.a.a.Cc> map = cdA.c.b;
             for (com.apollodevelopments.GNW.common.c.a.a.Cb cb : cdA.c.a()) {
                 java.util.List<com.badlogic.gdx.graphics.a.Ce> list = this.e;
                 com.apollodevelopments.GNW.common.b.a.Ca caA = new com.apollodevelopments.GNW.common.b.a.Ca().a(cb);
                 caA.a = this.c;
                 caA.b = this.b;
                 list.add(caA.a(cb.a));
-                com.apollodevelopments.GNW.b.Cf cf = new com.apollodevelopments.GNW.b.Cf();
-                cf.e = cb.a;
-                cf.f = map.get(cf.e);
-                cf.g = 1;
-                if (!this.f.containsKey(cb.a)) {
-                    if (cdA.c.b().containsKey(cf.e)) {
-                        cf.i = com.apollodevelopments.GNW.b.e.Ce.a(cdA.c.b().get(cf.e));
-                    }
-                    this.f.put(cb.a, cf);
-                }
             }
-            com.apollodevelopments.GNW.b.Cf cf2 = new com.apollodevelopments.GNW.b.Cf();
-            cf2.e = "submarine";
-            if (cdA.c.b().containsKey(cf2.e)) {
-                cf2.i = com.apollodevelopments.GNW.b.e.Ce.a(cdA.c.b().get(cf2.e));
-            }
-            this.f.put("submarine", cf2);
+            this.f.putAll(regions(cdA));
         } catch (java.lang.Exception e) {
             e.printStackTrace();
         }
         return this.e;
+    }
+
+    /**
+     * Region name -> map region (outline label rect {@code f}, unit grid {@code i}) of a parsed
+     * world.svg, plus the "submarine" sea grid. The first path of each name wins (as in 1.5).
+     * Split out of {@link #d()} so it runs without GL.
+     */
+    public static java.util.Map<java.lang.String, com.apollodevelopments.GNW.b.Cf> regions(com.apollodevelopments.GNW.common.c.a.a.Cd cdA) {
+        java.util.Map<java.lang.String, com.apollodevelopments.GNW.b.Cf> out = new java.util.HashMap();
+        java.util.Map<java.lang.String, com.apollodevelopments.GNW.common.c.a.a.Cc> map = cdA.c.b;
+        for (com.apollodevelopments.GNW.common.c.a.a.Cb cb : cdA.c.a()) {
+            if (out.containsKey(cb.a)) {
+                continue;
+            }
+            com.apollodevelopments.GNW.b.Cf cf = new com.apollodevelopments.GNW.b.Cf();
+            cf.e = cb.a;
+            cf.f = map.get(cf.e);
+            cf.g = 1;
+            if (cdA.c.b().containsKey(cf.e)) {
+                cf.i = com.apollodevelopments.GNW.b.e.Ce.a(cdA.c.b().get(cf.e));
+            }
+            out.put(cb.a, cf);
+        }
+        com.apollodevelopments.GNW.b.Cf cf2 = new com.apollodevelopments.GNW.b.Cf();
+        cf2.e = "submarine";
+        if (cdA.c.b().containsKey(cf2.e)) {
+            cf2.i = com.apollodevelopments.GNW.b.e.Ce.a(cdA.c.b().get(cf2.e));
+        }
+        out.put("submarine", cf2);
+        return out;
+    }
+
+    /** Test hook: use these regions instead of loading world.svg (no meshes are built). */
+    /** The map's region objects if world.svg is already loaded, else null (never loads it). */
+    public final java.util.Map<java.lang.String, com.apollodevelopments.GNW.b.Cf> loadedRegions() {
+        return this.e == null ? null : this.f;
+    }
+
+    public final void installRegions(java.util.Map<java.lang.String, com.apollodevelopments.GNW.b.Cf> regions) {
+        this.e = new java.util.ArrayList();
+        this.f = regions;
     }
 
     public final com.badlogic.gdx.graphics.g2d.Cg b(com.apollodevelopments.GNW.b.a.Ca.Ia ia) {
