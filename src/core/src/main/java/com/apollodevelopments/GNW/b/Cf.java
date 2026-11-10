@@ -21,15 +21,14 @@ public class Cf extends com.apollodevelopments.GNW.b.Ca implements java.lang.Com
         brazil,
         chile,
         sahara,
-        egipt,
+        egypt,
         africa,
         middleeast,
-        kazakhstan,
         india,
         indonesia,
         australia,
         cuba,
-        japan
+        pacific
     }
 
     public Cf() {
