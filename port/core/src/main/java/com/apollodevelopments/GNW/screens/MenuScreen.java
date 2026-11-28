@@ -27,7 +27,7 @@ public class MenuScreen extends ScreenAdapter {
         root.setFillParent(true);
         root.defaults().pad(18f);
 
-        Label title = new Label("Global Thermonuclear War II", game.skin, "title");
+        Label title = new Label("Global Nuclear War", game.skin, "title");
         root.add(title).colspan(2).padBottom(48f);
         root.row();
 

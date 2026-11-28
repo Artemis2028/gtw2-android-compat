@@ -23,7 +23,7 @@ public final class Can extends com.apollodevelopments.GNW.c.Cb {
         com.badlogic.gdx.f.a.a.Ce ce = new com.badlogic.gdx.f.a.a.Ce();
         ce.J = true;
         com.badlogic.gdx.f.a.a.Cc.Ia ia = new com.badlogic.gdx.f.a.a.Cc.Ia(com.apollodevelopments.GNW.b.d.Cj.a(com.apollodevelopments.GNW.b.e.Cg.s73), com.apollodevelopments.GNW.b.e.Cg.s37.h);
-        ce.c(new com.badlogic.gdx.f.a.a.Cc("Global Thermonuclear War II", ia)).m().a(2).k();
+        ce.c(new com.badlogic.gdx.f.a.a.Cc("Global Nuclear War", ia)).m().a(2).k();
         ce.i();
         ((com.apollodevelopments.GNW.c.a.Cc) ce.c(new com.apollodevelopments.GNW.c.a.Cc(600, 400, "New game", com.apollodevelopments.GNW.b.e.Cg.s73, com.apollodevelopments.GNW.b.e.Cg.s37.h)).o().n().k().l().d(5.0f).w).a(new com.apollodevelopments.GNW.c.Cao(this));
         ((com.apollodevelopments.GNW.c.a.Cc) ce.c(new com.apollodevelopments.GNW.c.a.Cc(600, 400, "Continue game", com.apollodevelopments.GNW.b.e.Cg.s73, com.apollodevelopments.GNW.b.e.Cg.s37.h)).o().k().j().d(5.0f).w).a(new com.apollodevelopments.GNW.c.Cap(this));
