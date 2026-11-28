@@ -4,7 +4,7 @@
 
 Compatibility build of *Global Thermonuclear War II* 1.5, published by **Apollo Developments LLC**, so it installs and runs on modern 64-bit Android phones. Confirmed installing and playing on a real Xiaomi phone. This is a sideload build, not an official release.
 
-**Download:** grab the `GTW-II-1.5-compat-apk` artifact from the latest green [Actions run](../../actions/workflows/build.yml), or an APK attached to a [Release](../../releases) (releases are built automatically when a `v*` tag is pushed). `GTW-II-1.5-compat1.apk` in the repo root is the original hand-built compat1 reference.
+**Download:** grab the `GTW-II-1.5-compat-apk` artifact from the latest green [Actions run](../../actions/workflows/build.yml), or an APK attached to a [Release](../../releases) (releases are built automatically when a `v*` tag is pushed).
 
 > **Xiaomi / MIUI / HyperOS security scanner:** it may flag this APK as grayware (e.g. a name ending in `a.gray`). That is a heuristic hit because this is a modified copy of a store app re-signed with a public debug/test key instead of the developer's key. The build requests no permissions (not even internet). Inspect the source here and decide for yourself; you can tap through the warning to install.
 

@@ -7,7 +7,7 @@ import com.apollodevelopments.GNW.GtwGame;
 public class Lwjgl3Launcher {
     public static void main(String[] args) {
         Lwjgl3ApplicationConfiguration config = new Lwjgl3ApplicationConfiguration();
-        config.setTitle("GTW II (Port)");
+        config.setTitle("Global Nuclear War");
         config.setWindowedMode(1280, 720);
         config.useVsync(true);
         new Lwjgl3Application(new GtwGame(), config);

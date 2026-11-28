@@ -18,8 +18,8 @@ android {
         applicationId 'com.apollodevelopments.GNW'
         minSdk 21
         targetSdk 35
-        versionCode 18
-        versionName '1.18-port-m18'
+        versionCode 19
+        versionName '1.19-port-m19'
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8

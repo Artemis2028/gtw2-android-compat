@@ -18,7 +18,7 @@ Needs JDK 17+ and an Android SDK (`ANDROID_HOME` or `local.properties`).
 `../toolchain.json`, the same one `rebuild.py` uses. CI does this and fails if the certificate
 differs, so every source build installs over the previous one. The keystore is not committed. Without it,
 Gradle signs with your machine's own debug key, and that APK will not update a CI build. The debug APK
-installs as a third package, `com.apollodevelopments.GNW.src` ("GTW II (Source)"),
+installs as a third package, `com.apollodevelopments.GNW.src` ("Global Nuclear War (src)"),
 next to the original and the compat build.
 
 ## Layout
