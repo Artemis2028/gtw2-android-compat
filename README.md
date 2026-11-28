@@ -2,13 +2,15 @@
 
 [![Build compat APK](../../actions/workflows/build.yml/badge.svg)](../../actions/workflows/build.yml)
 
-Unofficial compatibility patch for *Global Thermonuclear War II* 1.5 by Apollo Developments LLC (free, no longer maintained) so it installs and runs on modern 64-bit Android phones. Confirmed installing and playing on a real Xiaomi phone. This is a sideload build, not an official release.
+Compatibility build of *Global Thermonuclear War II* 1.5, published by **Apollo Developments LLC**, so it installs and runs on modern 64-bit Android phones. Confirmed installing and playing on a real Xiaomi phone. This is a sideload build, not an official release.
 
 **Download:** grab the `GTW-II-1.5-compat-apk` artifact from the latest green [Actions run](../../actions/workflows/build.yml), or an APK attached to a [Release](../../releases) (releases are built automatically when a `v*` tag is pushed). `GTW-II-1.5-compat1.apk` in the repo root is the original hand-built compat1 reference.
 
 > **Xiaomi / MIUI / HyperOS security scanner:** it may flag this APK as grayware (e.g. a name ending in `a.gray`). That is a heuristic hit because this is a modified copy of a store app re-signed with a public debug/test key instead of the developer's key. The build requests no permissions (not even internet). Inspect the source here and decide for yourself; you can tap through the warning to install.
 
 Install `GTW-II-1.5-compat1.apk`. The separate package `com.apollodevelopments.GNW.android.compat`, labelled **GTW II (Compat)**, coexists with the original. Do not uninstall the original: this copy has its own saves and preferences and does not migrate old data.
+
+> The original store APK is no longer kept in this repository. `rebuild.py` needs a local copy at `original/GTW-II-1.5.apk` to rebuild the compat APK.
 
 ## Changes
 - Preserves original game bytecode and assets; patches the Android launcher and advertisement callback in smali rather than recompiling decompiled Java.

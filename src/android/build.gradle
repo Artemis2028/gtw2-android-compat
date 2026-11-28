@@ -19,7 +19,7 @@ android {
         }
     }
     defaultConfig {
-        applicationId 'com.apollodevelopments.GNW.android.src'
+        applicationId 'com.apollodevelopments.GNW.src'
         minSdk 21
         targetSdk 35
         versionCode 7
@@ -37,7 +37,7 @@ android {
     packaging { jniLibs { useLegacyPackaging false } }
 }
 
-configurations { natives }
+configurations { natives; natives32 }
 
 dependencies {
     implementation project(':core')
@@ -52,23 +52,22 @@ dependencies {
     // FreeType JNI is compatible through 1.14.2 and those .so files are 16 KB-aligned.
     natives 'com.badlogicgames.gdx:gdx-freetype-platform:1.14.2:natives-arm64-v8a'
     natives 'com.badlogicgames.gdx:gdx-freetype-platform:1.14.2:natives-x86_64'
+    // 32-bit natives: Maven libGDX 1.7.0, byte-identical (sha256) to the .so files the
+    // original 1.5 APK shipped for armeabi, armeabi-v7a and x86 (4 KB pages; 16 KB-page
+    // devices are 64-bit and will not load these).
+    // Separate configuration so Gradle does not upgrade them to the 64-bit versions.
+    ['armeabi', 'armeabi-v7a', 'x86'].each { abi ->
+        natives32 "com.badlogicgames.gdx:gdx-platform:1.7.0:natives-$abi"
+        natives32 "com.badlogicgames.gdx:gdx-freetype-platform:1.7.0:natives-$abi"
+    }
 }
 
-// 32-bit natives come straight from the original APK (libGDX 1.7.0, 4 KB pages;
-// 16 KB devices are 64-bit and will not load these). 64-bit from Maven as above.
+// All natives come from Maven (see the natives dependencies above).
 tasks.register('copyNatives') {
     def out = file("$buildDir/natives")
-    def apk = rootProject.file('../original/GTW-II-1.5.apk')
-    inputs.file apk
     outputs.dir out
     doLast {
-        copy {
-            from(zipTree(apk)) { include 'lib/armeabi/**', 'lib/armeabi-v7a/**', 'lib/x86/**' }
-            into out
-            eachFile { it.path = it.path - 'lib/' }
-            includeEmptyDirs = false
-        }
-        configurations.natives.files.each { jar ->
+        (configurations.natives.files + configurations.natives32.files).each { jar ->
             def abi = jar.name =~ /natives-([^.]+)\.jar$/
             if (abi) {
                 copy { from(zipTree(jar)) { include '*.so' }; into "$out/${abi[0][1]}" }

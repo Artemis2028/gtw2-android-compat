@@ -11,7 +11,8 @@ cd port
 ./gradlew :lwjgl3:run                  # desktop, optional
 ```
 
-Package: `com.apollodevelopments.GNW.android.port`, labelled **GTW II (Port)**. Signed
+Published by **Apollo Developments LLC**. Application ID: `com.apollodevelopments.GNW`
+(Java packages under `com.apollodevelopments.GNW`), labelled **GTW II (Port)**. Signed
 with the same public debug key as the source/compat builds (cert SHA-256
 `1e08a903…5953`) via `../src/signing/debug.keystore`.
 
