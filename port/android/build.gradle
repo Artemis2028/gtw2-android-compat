@@ -15,11 +15,11 @@ android {
         }
     }
     defaultConfig {
-        applicationId 'com.apollodevelopments.GNW.android.port'
+        applicationId 'com.apollodevelopments.GNW'
         minSdk 21
         targetSdk 35
-        versionCode 17
-        versionName '1.17-port-m17'
+        versionCode 18
+        versionName '1.18-port-m18'
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8

@@ -1,7 +1,8 @@
 # GTW II — decompiled, buildable source (branch `decompiled`)
 
-Gradle project rebuilt from the original APK (`../original/GTW-II-1.5.apk`, GTW II 1.5) so new
-features can be added in Java.
+Gradle project rebuilt from the original GTW II 1.5 APK so new features can be added in Java.
+Published by **Apollo Developments LLC**. The original APK is no longer kept in this repository;
+the `decompile/` scripts need a local copy at `../original/GTW-II-1.5.apk`.
 
 ```sh
 cd src
@@ -17,7 +18,7 @@ Needs JDK 17+ and an Android SDK (`ANDROID_HOME` or `local.properties`).
 `../toolchain.json`, the same one `rebuild.py` uses. CI does this and fails if the certificate
 differs, so every source build installs over the previous one. The keystore is not committed. Without it,
 Gradle signs with your machine's own debug key, and that APK will not update a CI build. The debug APK
-installs as a third package, `com.apollodevelopments.GNW.android.src` ("GTW II (Source)"),
+installs as a third package, `com.apollodevelopments.GNW.src` ("GTW II (Source)"),
 next to the original and the compat build.
 
 ## Layout
@@ -30,8 +31,8 @@ next to the original and the compat build.
 | `libs/gdx-1.7.0-game.jar` | The game's own copy of libGDX 1.7.0 + Android backend, as shipped in the APK (ProGuard-obfuscated and shrunk), converted to a jar. |
 | `decompile/` | Scripts that regenerate all of the above from the APK. |
 
-Native libraries: 32-bit (`armeabi`, `armeabi-v7a`, `x86`) are copied from the original APK
-(libGDX 1.7.0, 4 KB ELF pages; 16 KB-page devices are 64-bit and will not load them).
+Native libraries: 32-bit (`armeabi`, `armeabi-v7a`, `x86`) come from Maven libGDX 1.7.0, byte-identical
+to the ones in the original APK (libGDX 1.7.0, 4 KB ELF pages; 16 KB-page devices are 64-bit and will not load them).
 64-bit `libgdx.so` still comes from Maven libGDX **1.9.4** (JNI-compatible with the
 obfuscated 1.7.0 Java: it still exports `AndroidGL20_*` and the old `Matrix4` overloads).
 The arm64 1.9.4 `libgdx.so` already has 64 KB LOAD alignment (compatible with 16 KB pages);
