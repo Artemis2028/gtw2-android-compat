@@ -54,6 +54,22 @@ public final class SaveSlots {
         return prefs(slot).contains("player.0");
     }
 
+    /** True when continuing this slot needs the full game (see {@link com.apollodevelopments.GNW.store.FreeTier#saveAllowed}). */
+    public static boolean requiresFullGame(int slot) {
+        if (!exists(slot)) {
+            return false;
+        }
+        try {
+            Prefs p = prefs(slot);
+            Side human = Side.valueOf(p.getString("player.0"));
+            Side ai = Side.valueOf(p.getString("player.1"));
+            return !com.apollodevelopments.GNW.store.FreeTier.saveAllowed(human, ai,
+                    p.getString("player.0.country"), p.getString("player.1.country"), false);
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
     public static boolean anyExists() {
         for (int slot = AUTOSAVE; slot <= LAST; slot++) {
             if (exists(slot)) {

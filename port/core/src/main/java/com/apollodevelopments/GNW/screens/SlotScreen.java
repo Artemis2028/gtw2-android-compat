@@ -43,7 +43,7 @@ public class SlotScreen extends ScreenAdapter {
         Table root = new Table();
         root.setFillParent(true);
         root.defaults().pad(8f);
-        root.padBottom(game.bannerReserve());
+        BannerSpace.track(root, game);
         root.add(new Label(newGame ? "New game: choose a save slot" : "Continue game", game.skin, "title"))
                 .padBottom(20f);
         root.row();
@@ -73,9 +73,19 @@ public class SlotScreen extends ScreenAdapter {
             if (!newGame && !exists) {
                 continue;
             }
-            TextButton button = button(SaveSlots.describe(slot), new Runnable() {
+            final boolean locked = !newGame && !game.isFullGame() && SaveSlots.requiresFullGame(slot);
+            TextButton button = button(locked ? SaveSlots.describe(slot) + "  [FULL GAME]" : SaveSlots.describe(slot),
+                    new Runnable() {
                 @Override public void run() {
-                    pick(slot);
+                    if (locked) {
+                        game.setScreen(new UnlockScreen(game, new Runnable() {
+                            @Override public void run() {
+                                game.setScreen(new SlotScreen(game, false));
+                            }
+                        }));
+                    } else {
+                        pick(slot);
+                    }
                 }
             });
             if (!newGame) {

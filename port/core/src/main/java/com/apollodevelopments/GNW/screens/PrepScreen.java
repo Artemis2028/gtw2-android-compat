@@ -18,6 +18,7 @@ import com.apollodevelopments.GNW.saves.SaveSlots;
 import com.apollodevelopments.GNW.sim.Match;
 import com.apollodevelopments.GNW.sim.Player;
 import com.apollodevelopments.GNW.sim.RoundSetup;
+import com.apollodevelopments.GNW.store.FreeTier;
 
 /**
  * Round-preparation screen (original {@code c.Ck}): side names, Start DEFCON N,
@@ -37,7 +38,7 @@ public class PrepScreen extends ScreenAdapter {
         Table root = new Table();
         root.setFillParent(true);
         root.defaults().pad(10f);
-        root.padBottom(game.bannerReserve());
+        BannerSpace.track(root, game);
 
         root.add(new Label(vsLine(match), game.skin, "title")).colspan(2).padBottom(24f);
         root.row();
@@ -52,9 +53,18 @@ public class PrepScreen extends ScreenAdapter {
                 game.setScreen(new ArsenalScreen(game, match));
             }
         })).size(420f, 160f);
-        root.add(button("Alliances", new Runnable() {
+        final boolean alliances = FreeTier.alliancesAllowed(game.isFullGame());
+        root.add(button(alliances ? "Alliances" : "Alliances\n(full game)", new Runnable() {
             @Override public void run() {
-                game.setScreen(new AllianceScreen(game, match));
+                if (alliances) {
+                    game.setScreen(new AllianceScreen(game, match));
+                } else {
+                    game.setScreen(new UnlockScreen(game, new Runnable() {
+                        @Override public void run() {
+                            game.setScreen(new PrepScreen(game, match));
+                        }
+                    }));
+                }
             }
         })).size(420f, 160f);
         root.row();
@@ -97,7 +107,7 @@ public class PrepScreen extends ScreenAdapter {
         } else if (sheet.points > 0 && sheet.points < sheet.maxPoints) {
             sb.append("There're points avaiable for nuclear arsenal or cities.");
         }
-        if (match.alliancesOpen()) {
+        if (FreeTier.alliancesAllowed(game.isFullGame()) && match.alliancesOpen()) {
             if (sb.length() > 0) {
                 sb.append("\n");
             }
@@ -123,7 +133,7 @@ public class PrepScreen extends ScreenAdapter {
             Gdx.app.error("GTW", "save", e);
         }
         try {
-            RoundSetup.deploy(match, RoundSetup.gridFromWorld());
+            RoundSetup.deploy(match, RoundSetup.gridFromWorld(), FreeTier.alliancesAllowed(game.isFullGame()));
         } catch (RuntimeException e) {
             hint.setText("Deploy failed: " + e.getMessage());
             Gdx.app.error("GTW", "deploy", e);

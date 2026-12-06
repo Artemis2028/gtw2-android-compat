@@ -17,9 +17,14 @@ public final class RoundSetup {
     private RoundSetup() {}
 
     public static void deploy(Match match, Deployer.Grid grid) {
+        deploy(match, grid, true);
+    }
+
+    /** @param alliancesAllowed false in the free game: the AI gets no automatic allies either. */
+    public static void deploy(Match match, Deployer.Grid grid, boolean alliancesAllowed) {
         match.messages.clear();
         AlliancePicker picker = AlliancePicker.get();
-        if (!AiOff.isOn()) {
+        if (alliancesAllowed && !AiOff.isOn()) {
             picker.assignAllies(match.defcon, match.opponent());
         }
         picker.autoDeploy(match.opponent());

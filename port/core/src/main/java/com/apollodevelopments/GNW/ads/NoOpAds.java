@@ -19,6 +19,8 @@ public final class NoOpAds implements Ads {
         this.previewPrivacyRequired = previewPrivacyRequired;
     }
 
+    @Override public void setEnabled(boolean enabled) { }
+
     @Override public void setBannerVisible(boolean visible) { }
 
     @Override public float bannerHeightDp() { return previewBannerDp; }

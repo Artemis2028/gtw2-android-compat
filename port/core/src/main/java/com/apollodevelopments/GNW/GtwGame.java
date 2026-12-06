@@ -23,6 +23,9 @@ import com.apollodevelopments.GNW.ads.Ads;
 import com.apollodevelopments.GNW.ads.InterstitialGate;
 import com.apollodevelopments.GNW.ads.NoOpAds;
 import com.apollodevelopments.GNW.audio.Sounds;
+import com.apollodevelopments.GNW.store.DesktopStore;
+import com.apollodevelopments.GNW.store.Store;
+import com.apollodevelopments.GNW.store.StoreEvent;
 import com.apollodevelopments.GNW.screens.MenuScreen;
 import com.apollodevelopments.GNW.screens.NationPreviewLayout;
 import com.apollodevelopments.GNW.settings.GameSettings;
@@ -44,25 +47,92 @@ public class GtwGame extends Game {
 
     /** Platform ads hooks; {@link NoOpAds} on desktop. */
     public final Ads ads;
+    /** Platform purchases; {@link DesktopStore} on desktop. */
+    public final Store store;
     private final InterstitialGate interstitialGate = new InterstitialGate();
+    private boolean fullGame;
+    private String storeStatus = "";
+    private int storeStatusSerial;
 
     public GtwGame() {
-        this(new NoOpAds());
+        this(new NoOpAds(), new DesktopStore());
     }
 
     public GtwGame(Ads ads) {
-        this.ads = ads != null ? ads : new NoOpAds();
+        this(ads, new DesktopStore());
     }
 
-    /** Banner on menu and setup screens only; every other screen hides it. */
+    public GtwGame(Ads ads, Store store) {
+        this.ads = ads != null ? ads : new NoOpAds();
+        this.store = store != null ? store : new DesktopStore();
+        this.fullGame = this.store.isFullGame();
+        this.store.setListener(new Store.Listener() {
+            @Override public void onFullGameChanged(final boolean owned) {
+                onRenderThread(new Runnable() {
+                    @Override public void run() {
+                        setFullGame(owned);
+                    }
+                });
+            }
+
+            @Override public void onStoreEvent(final StoreEvent event) {
+                onRenderThread(new Runnable() {
+                    @Override public void run() {
+                        storeStatus = event.text;
+                        storeStatusSerial++;
+                    }
+                });
+            }
+        });
+        // Owners from a previous session never start the ad stack at all.
+        this.ads.setEnabled(!fullGame);
+    }
+
+    private static void onRenderThread(Runnable r) {
+        if (Gdx.app != null) {
+            Gdx.app.postRunnable(r);
+        } else {
+            r.run();
+        }
+    }
+
+    /** True when the full game is owned: every nation, alliances, no ads. */
+    public boolean isFullGame() {
+        return fullGame;
+    }
+
+    /** Apply an entitlement change (purchase, restore, launch re-check or refund). */
+    public void setFullGame(boolean owned) {
+        if (fullGame == owned) {
+            return;
+        }
+        fullGame = owned;
+        ads.setEnabled(!owned);
+        ads.setBannerVisible(!owned && AdPolicy.bannerAllowed(getScreen()));
+    }
+
+    /** Latest purchase message for the player ("" when none yet). */
+    public String storeStatus() {
+        return storeStatus;
+    }
+
+    /** Changes whenever a new store message arrives, so screens can refresh. */
+    public int storeStatusSerial() {
+        return storeStatusSerial;
+    }
+
+    /** Banner on menu and setup screens only, never for full-game owners. */
     @Override
     public void setScreen(Screen screen) {
         super.setScreen(screen);
-        ads.setBannerVisible(AdPolicy.bannerAllowed(screen));
+        ads.setBannerVisible(!fullGame && AdPolicy.bannerAllowed(screen));
     }
 
-    /** Empty strip, in UI units, that banner screens keep free at the bottom. */
+    /** Empty strip, in UI units, that banner screens keep free at the bottom (0 when no banner is up). */
     public float bannerReserve() {
+        if (fullGame) {
+            return 0f;
+        }
         float height = 0f;
         float density = 1f;
         try {
@@ -74,10 +144,13 @@ public class GtwGame extends Game {
     }
 
     /**
-     * Call at a natural break after a match. Shows an interstitial only when the
-     * frequency cap allows and one is ready.
+     * Call at a natural break after a match. Shows an interstitial only for free
+     * players, when the frequency cap allows and one is ready.
      */
     public void showInterstitialAtBreak() {
+        if (fullGame) {
+            return;
+        }
         if (interstitialGate.isDue() && ads.showInterstitial()) {
             interstitialGate.markShown();
         }
