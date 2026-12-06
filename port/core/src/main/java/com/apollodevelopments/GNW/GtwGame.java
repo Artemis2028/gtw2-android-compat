@@ -2,6 +2,7 @@ package com.apollodevelopments.GNW;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
@@ -17,6 +18,10 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
+import com.apollodevelopments.GNW.ads.AdPolicy;
+import com.apollodevelopments.GNW.ads.Ads;
+import com.apollodevelopments.GNW.ads.InterstitialGate;
+import com.apollodevelopments.GNW.ads.NoOpAds;
 import com.apollodevelopments.GNW.audio.Sounds;
 import com.apollodevelopments.GNW.screens.MenuScreen;
 import com.apollodevelopments.GNW.screens.NationPreviewLayout;
@@ -36,6 +41,47 @@ public class GtwGame extends Game {
     public BitmapFont backFont;
     public Skin skin;
     public Texture whitePixel;
+
+    /** Platform ads hooks; {@link NoOpAds} on desktop. */
+    public final Ads ads;
+    private final InterstitialGate interstitialGate = new InterstitialGate();
+
+    public GtwGame() {
+        this(new NoOpAds());
+    }
+
+    public GtwGame(Ads ads) {
+        this.ads = ads != null ? ads : new NoOpAds();
+    }
+
+    /** Banner on menu and setup screens only; every other screen hides it. */
+    @Override
+    public void setScreen(Screen screen) {
+        super.setScreen(screen);
+        ads.setBannerVisible(AdPolicy.bannerAllowed(screen));
+    }
+
+    /** Empty strip, in UI units, that banner screens keep free at the bottom. */
+    public float bannerReserve() {
+        float height = 0f;
+        float density = 1f;
+        try {
+            height = Gdx.graphics.getHeight();
+            density = Gdx.graphics.getDensity();
+        } catch (RuntimeException ignored) {
+        }
+        return AdPolicy.reserveUi(ads.bannerHeightDp(), density, height);
+    }
+
+    /**
+     * Call at a natural break after a match. Shows an interstitial only when the
+     * frequency cap allows and one is ready.
+     */
+    public void showInterstitialAtBreak() {
+        if (interstitialGate.isDue() && ads.showInterstitial()) {
+            interstitialGate.markShown();
+        }
+    }
 
     @Override
     public void create() {
