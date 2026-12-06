@@ -9,10 +9,20 @@ package com.apollodevelopments.GNW.ads;
  */
 public interface Ads {
 
+    /**
+     * Turn ads on or off as a whole. Off (the full game was bought) hides and
+     * releases the banner, drops any loaded interstitial and, if the ad stack
+     * has not started yet, never starts the consent flow or the SDK.
+     */
+    void setEnabled(boolean enabled);
+
     /** Show or hide the banner strip along the bottom edge. */
     void setBannerVisible(boolean visible);
 
-    /** Height of the banner strip in dp, or 0 when this build shows no banner. */
+    /**
+     * Height in dp of the banner currently on screen space, or 0 when no banner
+     * is loaded or ads are disabled, so screens collapse the strip.
+     */
     float bannerHeightDp();
 
     /**

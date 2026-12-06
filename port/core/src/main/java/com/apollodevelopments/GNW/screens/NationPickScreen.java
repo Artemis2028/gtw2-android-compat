@@ -22,6 +22,8 @@ import com.apollodevelopments.GNW.nations.Nations;
 import com.apollodevelopments.GNW.nations.Side;
 import com.apollodevelopments.GNW.sim.Match;
 import com.apollodevelopments.GNW.sim.WorldRegions;
+import com.apollodevelopments.GNW.store.FreeTier;
+import com.badlogic.gdx.scenes.scene2d.ui.Stack;
 
 import java.io.InputStream;
 import java.util.List;
@@ -112,9 +114,25 @@ public class NationPickScreen extends ScreenAdapter {
                             }
                         });
                 float[] rgb = Nations.rgb(side);
-                button.getLabel().setColor(new Color(rgb[0], rgb[1], rgb[2], 1f));
-                root.add(button).size(NationPreviewLayout.BUTTON_WIDTH, NationPreviewLayout.BUTTON_HEIGHT)
-                        .pad(NationPreviewLayout.BUTTON_PAD);
+                if (locked(side)) {
+                    button.getLabel().setColor(new Color(rgb[0] * LOCKED_DIM, rgb[1] * LOCKED_DIM, rgb[2] * LOCKED_DIM, 1f));
+                    Label tag = new Label("FULL GAME", game.skin);
+                    tag.setColor(1f, 0.9f, 0.2f, 1f);
+                    tag.setFontScale(0.7f);
+                    Table corner = new Table();
+                    corner.top().right().pad(6f, 0f, 0f, 14f);
+                    corner.add(tag);
+                    corner.setTouchable(com.badlogic.gdx.scenes.scene2d.Touchable.disabled);
+                    Stack stack = new Stack();
+                    stack.add(button);
+                    stack.add(corner);
+                    root.add(stack).size(NationPreviewLayout.BUTTON_WIDTH, NationPreviewLayout.BUTTON_HEIGHT)
+                            .pad(NationPreviewLayout.BUTTON_PAD);
+                } else {
+                    button.getLabel().setColor(new Color(rgb[0], rgb[1], rgb[2], 1f));
+                    root.add(button).size(NationPreviewLayout.BUTTON_WIDTH, NationPreviewLayout.BUTTON_HEIGHT)
+                            .pad(NationPreviewLayout.BUTTON_PAD);
+                }
             }
             col++;
             if (col == 3) {
@@ -140,7 +158,24 @@ public class NationPickScreen extends ScreenAdapter {
         hud.addActor(root);
     }
 
+    /** Free game: only USA and USSR; the rest stay visible but open the unlock screen. */
+    private boolean locked(Side side) {
+        return !FreeTier.sideAllowed(side, game.isFullGame());
+    }
+
+    private static final float LOCKED_DIM = 0.4f;
+
     private void pick(Side side) {
+        if (locked(side)) {
+            game.setScreen(new UnlockScreen(game, new Runnable() {
+                @Override public void run() {
+                    game.setScreen(choosingOpponent && incoming != null
+                            ? NationPickScreen.chooseOpponent(game, incoming)
+                            : NationPickScreen.choosePlayer(game));
+                }
+            }));
+            return;
+        }
         if (!choosingOpponent) {
             Match match = Match.newGame(side);
             game.setScreen(NationPickScreen.chooseOpponent(game, match));
@@ -197,6 +232,9 @@ public class NationPickScreen extends ScreenAdapter {
                         cells[i * 4], cells[i * 4 + 1], cells[i * 4 + 2], cells[i * 4 + 3],
                         NationPreviewLayout.CELL_PAD);
                 Color color = side == grey ? WorldMap.UNOWNED : WorldMap.colorFor(Nations.home(side).name(), side);
+                if (side != grey && locked(side)) {
+                    color = new Color(color.r * LOCKED_DIM, color.g * LOCKED_DIM, color.b * LOCKED_DIM, 1f);
+                }
                 game.shapes.setColor(color);
                 for (int r = 0; r < rings.size(); r++) {
                     List<Vector3> ring = rings.get(r);

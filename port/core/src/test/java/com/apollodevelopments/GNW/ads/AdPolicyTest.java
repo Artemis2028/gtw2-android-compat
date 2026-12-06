@@ -45,6 +45,7 @@ public class AdPolicyTest {
         assertFalse(AdPolicy.bannerAllowed(BattleScreen.class));
         assertFalse(AdPolicy.bannerAllowed(MapScreen.class));
         assertFalse(AdPolicy.bannerAllowed(GameOverScreen.class));
+        assertFalse(AdPolicy.bannerAllowed(com.apollodevelopments.GNW.screens.UnlockScreen.class));
         assertFalse(AdPolicy.bannerAllowed(NationPickScreen.class));
         assertFalse(AdPolicy.bannerAllowed(ArsenalScreen.class));
         assertFalse(AdPolicy.bannerAllowed(ArsenalEditScreen.class));
@@ -54,6 +55,7 @@ public class AdPolicyTest {
 
     private static final class RecordingAds implements Ads {
         final List<Boolean> banner = new ArrayList<Boolean>();
+        @Override public void setEnabled(boolean enabled) { }
         @Override public void setBannerVisible(boolean visible) { banner.add(visible); }
         @Override public float bannerHeightDp() { return 50f; }
         @Override public boolean showInterstitial() { return true; }

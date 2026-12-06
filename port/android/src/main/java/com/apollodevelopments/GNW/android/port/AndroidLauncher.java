@@ -27,14 +27,16 @@ public class AndroidLauncher extends AndroidApplication {
         FrameLayout root = new FrameLayout(this);
         ads = new AdMobAds(this, root, getString(R.string.admob_banner_unit_id),
                 getString(R.string.admob_interstitial_unit_id), BuildConfig.DEBUG ? BuildConfig.UMP_TEST_DEVICE_ID : "");
-        View gameView = initializeForView(new GtwGame(ads), config);
+        store = new PlayStore(this);
+        View gameView = initializeForView(new GtwGame(ads, store), config);
         root.addView(gameView, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         setContentView(root);
-        ads.start();
+        store.start();
     }
 
     private AdMobAds ads;
+    private PlayStore store;
 
     @Override
     protected void onPause() {
@@ -50,12 +52,18 @@ public class AndroidLauncher extends AndroidApplication {
         if (ads != null) {
             ads.onResume();
         }
+        if (store != null) {
+            store.onResume();
+        }
     }
 
     @Override
     protected void onDestroy() {
         if (ads != null) {
             ads.onDestroy();
+        }
+        if (store != null) {
+            store.onDestroy();
         }
         super.onDestroy();
     }
