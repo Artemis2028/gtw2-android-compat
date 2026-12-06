@@ -37,6 +37,7 @@ public class PrepScreen extends ScreenAdapter {
         Table root = new Table();
         root.setFillParent(true);
         root.defaults().pad(10f);
+        root.padBottom(game.bannerReserve());
 
         root.add(new Label(vsLine(match), game.skin, "title")).colspan(2).padBottom(24f);
         root.row();

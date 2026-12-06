@@ -31,6 +31,7 @@ public class SettingsScreen extends ScreenAdapter {
         Table root = new Table();
         root.setFillParent(true);
         root.defaults().pad(12f);
+        root.padBottom(game.bannerReserve());
 
         root.add(new Label("Settings", game.skin, "title")).padBottom(28f);
         root.row();
@@ -72,6 +73,14 @@ public class SettingsScreen extends ScreenAdapter {
         root.row();
         root.add(levelButton).size(720f, 110f);
         root.row();
+        if (game.ads.isPrivacyOptionsRequired()) {
+            root.add(button("Privacy options", new Runnable() {
+                @Override public void run() {
+                    game.ads.showPrivacyOptions();
+                }
+            })).size(720f, 110f);
+            root.row();
+        }
         root.add(button("Back", new Runnable() {
             @Override public void run() {
                 game.setScreen(new MenuScreen(game));

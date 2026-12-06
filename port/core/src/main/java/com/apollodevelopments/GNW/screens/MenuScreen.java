@@ -26,6 +26,7 @@ public class MenuScreen extends ScreenAdapter {
         Table root = new Table();
         root.setFillParent(true);
         root.defaults().pad(18f);
+        root.padBottom(game.bannerReserve());
 
         Label title = new Label("Global Nuclear War", game.skin, "title");
         root.add(title).colspan(2).padBottom(48f);

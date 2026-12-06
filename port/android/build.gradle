@@ -4,7 +4,32 @@ android {
     namespace 'com.apollodevelopments.GNW.android.port'
     compileSdk 36
     def stableKs = rootProject.file('../src/signing/debug.keystore')
+
+    // --- Play upload signing (DRAFT; no key exists yet, nothing secret is committed) ---
+    // Values come from env vars, else from a gitignored port/keystore.properties
+    // (copy keystore.properties.example). With neither present the release build
+    // stays unsigned, exactly like before.
+    def ksProps = new Properties()
+    def ksFile = rootProject.file('keystore.properties')
+    if (ksFile.exists()) { ksFile.withInputStream { ksProps.load(it) } }
+    def ksValue = { String envName, String propName ->
+        System.getenv(envName) ?: ksProps.getProperty(propName)
+    }
+    def releaseStore = ksValue('GNW_KEYSTORE_PATH', 'storeFile')
+    def releaseStorePw = ksValue('GNW_KEYSTORE_PASSWORD', 'storePassword')
+    def releaseAlias = ksValue('GNW_KEY_ALIAS', 'keyAlias')
+    def releaseKeyPw = ksValue('GNW_KEY_PASSWORD', 'keyPassword') ?: releaseStorePw
+    def releaseSigningReady = releaseStore && releaseStorePw && releaseAlias && releaseKeyPw
+
     signingConfigs {
+        if (releaseSigningReady) {
+            release {
+                storeFile rootProject.file(releaseStore)
+                storePassword releaseStorePw
+                keyAlias releaseAlias
+                keyPassword releaseKeyPw
+            }
+        }
         debug {
             if (stableKs.exists()) {
                 storeFile stableKs
@@ -16,10 +41,22 @@ android {
     }
     defaultConfig {
         applicationId 'com.apollodevelopments.GNW'
-        minSdk 21
+        minSdk 24   // required by play-services-ads 25.x (was 21)
         targetSdk 35
-        versionCode 20
-        versionName '1.20-port-m20'
+        versionCode 21
+        versionName '1.21-port-m21'
+
+        // Ad IDs live in port/gradle.properties (Google test IDs by default).
+        resValue 'string', 'admob_app_id', admobAppId
+        resValue 'string', 'admob_banner_unit_id', admobBannerUnitId
+        resValue 'string', 'admob_interstitial_unit_id', admobInterstitialUnitId
+        buildConfigField 'String', 'UMP_TEST_DEVICE_ID', "\"${umpTestDeviceId}\""
+    }
+    buildFeatures { buildConfig true }
+    buildTypes {
+        release {
+            if (releaseSigningReady) { signingConfig signingConfigs.release }
+        }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
@@ -41,6 +78,8 @@ dependencies {
     implementation project(':core')
     implementation "com.badlogicgames.gdx:gdx-backend-android:${gdxVersion}"
     implementation "com.badlogicgames.gdx:gdx-freetype:${gdxVersion}"
+    // Google Mobile Ads SDK; brings the UMP consent SDK in transitively.
+    implementation 'com.google.android.gms:play-services-ads:25.5.0'
     natives "com.badlogicgames.gdx:gdx-platform:${gdxVersion}:natives-armeabi-v7a"
     natives "com.badlogicgames.gdx:gdx-platform:${gdxVersion}:natives-arm64-v8a"
     natives "com.badlogicgames.gdx:gdx-platform:${gdxVersion}:natives-x86"
@@ -65,4 +104,16 @@ tasks.register('copyNatives') {
 }
 tasks.matching { it.name.startsWith('merge') && it.name.endsWith('JniLibFolders') }.configureEach {
     dependsOn 'copyNatives'
+}
+
+// Never ship Google's demo ad IDs by accident.
+def testAdPrefix = 'ca-app-pub-3940256099942544'
+tasks.matching { it.name in ['assembleRelease', 'bundleRelease', 'packageRelease', 'packageReleaseBundle'] }.configureEach {
+    doFirst {
+        def usingTestIds = [admobAppId, admobBannerUnitId, admobInterstitialUnitId].any { it.contains(testAdPrefix) }
+        if (usingTestIds && project.findProperty('allowTestAdsInRelease') != 'true') {
+            throw new GradleException('Release build is using Google test AdMob IDs. Put the real IDs in port/gradle.properties ' +
+                    '(admobAppId, admobBannerUnitId, admobInterstitialUnitId), or pass -PallowTestAdsInRelease=true.')
+        }
+    }
 }
