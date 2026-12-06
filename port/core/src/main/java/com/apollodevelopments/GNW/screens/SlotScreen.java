@@ -43,6 +43,7 @@ public class SlotScreen extends ScreenAdapter {
         Table root = new Table();
         root.setFillParent(true);
         root.defaults().pad(8f);
+        root.padBottom(game.bannerReserve());
         root.add(new Label(newGame ? "New game: choose a save slot" : "Continue game", game.skin, "title"))
                 .padBottom(20f);
         root.row();

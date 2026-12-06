@@ -76,6 +76,7 @@ public class GameOverScreen extends ScreenAdapter {
             Gdx.app.error("GTW", "save", e);
         }
         game.setScreen(new PrepScreen(game, match));
+        game.showInterstitialAtBreak();
     }
 
     private void addRow(Table root, String label, String value) {

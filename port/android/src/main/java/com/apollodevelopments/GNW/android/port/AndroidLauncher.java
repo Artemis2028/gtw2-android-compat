@@ -1,6 +1,8 @@
 package com.apollodevelopments.GNW.android.port;
 
 import android.os.Bundle;
+import android.view.View;
+import android.widget.FrameLayout;
 
 import com.badlogic.gdx.backends.android.AndroidApplication;
 import com.badlogic.gdx.backends.android.AndroidApplicationConfiguration;
@@ -21,7 +23,41 @@ public class AndroidLauncher extends AndroidApplication {
         AndroidApplicationConfiguration config = new AndroidApplicationConfiguration();
         config.useAccelerometer = false;
         config.useCompass = false;
-        initialize(new GtwGame(), config);
+        // The game view goes in a FrameLayout so the banner can sit over its bottom edge.
+        FrameLayout root = new FrameLayout(this);
+        ads = new AdMobAds(this, root, getString(R.string.admob_banner_unit_id),
+                getString(R.string.admob_interstitial_unit_id), BuildConfig.DEBUG ? BuildConfig.UMP_TEST_DEVICE_ID : "");
+        View gameView = initializeForView(new GtwGame(ads), config);
+        root.addView(gameView, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        setContentView(root);
+        ads.start();
+    }
+
+    private AdMobAds ads;
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (ads != null) {
+            ads.onPause();
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (ads != null) {
+            ads.onResume();
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (ads != null) {
+            ads.onDestroy();
+        }
+        super.onDestroy();
     }
 
     @Override
