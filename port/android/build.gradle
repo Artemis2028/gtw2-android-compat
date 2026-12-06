@@ -43,8 +43,8 @@ android {
         applicationId 'com.apollodevelopments.GNW'
         minSdk 24   // required by play-services-ads 25.x (was 21)
         targetSdk 35
-        versionCode 21
-        versionName '1.21-port-m21'
+        versionCode 22
+        versionName '1.22-port-m22'
 
         // Ad IDs live in port/gradle.properties (Google test IDs by default).
         resValue 'string', 'admob_app_id', admobAppId
@@ -80,6 +80,8 @@ dependencies {
     implementation "com.badlogicgames.gdx:gdx-freetype:${gdxVersion}"
     // Google Mobile Ads SDK; brings the UMP consent SDK in transitively.
     implementation 'com.google.android.gms:play-services-ads:25.5.0'
+    // Google Play Billing: the one-time 'full_game' unlock.
+    implementation 'com.android.billingclient:billing:9.1.0'
     natives "com.badlogicgames.gdx:gdx-platform:${gdxVersion}:natives-armeabi-v7a"
     natives "com.badlogicgames.gdx:gdx-platform:${gdxVersion}:natives-arm64-v8a"
     natives "com.badlogicgames.gdx:gdx-platform:${gdxVersion}:natives-x86"

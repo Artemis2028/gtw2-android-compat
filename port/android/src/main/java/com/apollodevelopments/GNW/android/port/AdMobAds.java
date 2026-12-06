@@ -41,6 +41,11 @@ final class AdMobAds implements Ads {
     private final String umpTestDeviceId;
 
     private final AtomicBoolean sdkStarted = new AtomicBoolean(false);
+    private final android.os.Handler handler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private static final long BANNER_RETRY_MS = 60000L;
+    private volatile boolean enabled;
+    private volatile boolean bannerLoaded;
+    private boolean consentStarted;
     private volatile boolean wantBanner;
     private volatile boolean privacyOptionsRequired;
     private volatile InterstitialAd interstitial;
@@ -57,8 +62,36 @@ final class AdMobAds implements Ads {
         this.umpTestDeviceId = umpTestDeviceId;
     }
 
-    /** Run the UMP consent flow, then start ads if allowed. Call once from onCreate. */
-    void start() {
+    @Override
+    public void setEnabled(final boolean on) {
+        enabled = on;
+        activity.runOnUiThread(new Runnable() {
+            @Override public void run() {
+                try {
+                    if (on) {
+                        if (!consentStarted) {
+                            startConsent();
+                        } else {
+                            afterConsent();
+                            if (sdkStarted.get()) {
+                                createBanner();
+                                loadInterstitial();
+                            }
+                        }
+                    } else {
+                        interstitial = null;
+                        destroyBanner();
+                    }
+                } catch (Throwable t) {
+                    Log.w(TAG, "setEnabled failed", t);
+                }
+            }
+        });
+    }
+
+    /** UMP consent flow first; the SDK starts only once ads may be requested. UI thread. */
+    private void startConsent() {
+        consentStarted = true;
         activity.runOnUiThread(new Runnable() {
             @Override public void run() {
                 try {
@@ -104,7 +137,7 @@ final class AdMobAds implements Ads {
         try {
             privacyOptionsRequired = consent != null && consent.getPrivacyOptionsRequirementStatus()
                     == ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED;
-            if (consent != null && consent.canRequestAds()) {
+            if (enabled && consent != null && consent.canRequestAds()) {
                 startSdk();
             }
         } catch (Throwable t) {
@@ -125,8 +158,10 @@ final class AdMobAds implements Ads {
                                 com.google.android.gms.ads.initialization.InitializationStatus status) {
                             activity.runOnUiThread(new Runnable() {
                                 @Override public void run() {
-                                    createBanner();
-                                    loadInterstitial();
+                                    if (enabled) {
+                                        createBanner();
+                                        loadInterstitial();
+                                    }
                                 }
                             });
                         }
@@ -142,17 +177,42 @@ final class AdMobAds implements Ads {
 
     private void createBanner() {
         try {
-            if (banner != null) {
+            if (banner != null || !enabled) {
                 return;
             }
-            AdView view = new AdView(activity);
+            final AdView view = new AdView(activity);
             view.setAdSize(AdSize.BANNER);
             view.setAdUnitId(bannerUnitId);
+            view.setAdListener(new com.google.android.gms.ads.AdListener() {
+                @Override public void onAdLoaded() {
+                    bannerLoaded = true;
+                    applyBannerVisibility();
+                }
+
+                @Override public void onAdFailedToLoad(LoadAdError error) {
+                    // Collapse: the game reads bannerHeightDp() == 0 and closes the strip.
+                    bannerLoaded = false;
+                    applyBannerVisibility();
+                    Log.w(TAG, "banner load failed: " + error.getMessage());
+                    handler.postDelayed(new Runnable() {
+                        @Override public void run() {
+                            if (enabled && banner == view) {
+                                try {
+                                    view.loadAd(new AdRequest.Builder().build());
+                                } catch (Throwable t) {
+                                    Log.w(TAG, "banner retry failed", t);
+                                }
+                            }
+                        }
+                    }, BANNER_RETRY_MS);
+                }
+            });
             FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
                     FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
                     Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
             container.addView(view, lp);
             banner = view;
+            bannerLoaded = false;
             applyBannerVisibility();
             view.loadAd(new AdRequest.Builder().build());
         } catch (Throwable t) {
@@ -160,12 +220,22 @@ final class AdMobAds implements Ads {
         }
     }
 
+    private void destroyBanner() {
+        bannerLoaded = false;
+        if (banner != null) {
+            AdView view = banner;
+            banner = null;
+            container.removeView(view);
+            view.destroy();
+        }
+    }
+
     private void applyBannerVisibility() {
         if (banner == null) {
             return;
         }
-        if (wantBanner) {
-            banner.setVisibility(View.VISIBLE);
+        if (wantBanner && enabled) {
+            banner.setVisibility(bannerLoaded ? View.VISIBLE : View.INVISIBLE);
             banner.resume();
         } else {
             banner.setVisibility(View.GONE);
@@ -189,13 +259,13 @@ final class AdMobAds implements Ads {
 
     @Override
     public float bannerHeightDp() {
-        return BANNER_HEIGHT_DP;
+        return enabled && bannerLoaded ? BANNER_HEIGHT_DP : 0f;
     }
 
     // ---- interstitial ----
 
     private void loadInterstitial() {
-        if (interstitialLoading || interstitial != null || !sdkStarted.get()) {
+        if (!enabled || interstitialLoading || interstitial != null || !sdkStarted.get()) {
             return;
         }
         interstitialLoading = true;
@@ -214,7 +284,7 @@ final class AdMobAds implements Ads {
                                     loadInterstitial();
                                 }
                             });
-                            interstitial = ad;
+                            interstitial = enabled ? ad : null;
                         }
                         @Override public void onAdFailedToLoad(LoadAdError error) {
                             interstitialLoading = false;
@@ -230,6 +300,9 @@ final class AdMobAds implements Ads {
 
     @Override
     public boolean showInterstitial() {
+        if (!enabled) {
+            return false;
+        }
         final InterstitialAd ad = interstitial;
         if (ad == null) {
             // Nothing ready (still loading, or the last load failed): try again for next time.
@@ -296,7 +369,7 @@ final class AdMobAds implements Ads {
 
     void onResume() {
         try {
-            if (banner != null && wantBanner) {
+            if (banner != null && wantBanner && enabled) {
                 banner.resume();
             }
         } catch (Throwable t) {
@@ -306,11 +379,8 @@ final class AdMobAds implements Ads {
 
     void onDestroy() {
         try {
-            if (banner != null) {
-                container.removeView(banner);
-                banner.destroy();
-                banner = null;
-            }
+            handler.removeCallbacksAndMessages(null);
+            destroyBanner();
         } catch (Throwable t) {
             Log.w(TAG, "destroy failed", t);
         }

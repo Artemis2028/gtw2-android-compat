@@ -24,6 +24,8 @@ public class SettingsScreen extends ScreenAdapter {
     private TextButton volumeButton;
     private TextButton speedButton;
     private TextButton levelButton;
+    private Label status;
+    private int seenSerial;
 
     public SettingsScreen(GtwGame game) {
         this.game = game;
@@ -31,7 +33,7 @@ public class SettingsScreen extends ScreenAdapter {
         Table root = new Table();
         root.setFillParent(true);
         root.defaults().pad(12f);
-        root.padBottom(game.bannerReserve());
+        BannerSpace.track(root, game);
 
         root.add(new Label("Settings", game.skin, "title")).padBottom(28f);
         root.row();
@@ -73,19 +75,42 @@ public class SettingsScreen extends ScreenAdapter {
         root.row();
         root.add(levelButton).size(720f, 110f);
         root.row();
-        if (game.ads.isPrivacyOptionsRequired()) {
-            root.add(button("Privacy options", new Runnable() {
+        Table store = new Table();
+        if (!game.isFullGame()) {
+            store.add(button("Unlock full game", new Runnable() {
+                @Override public void run() {
+                    game.setScreen(new UnlockScreen(game, new Runnable() {
+                        @Override public void run() {
+                            game.setScreen(new SettingsScreen(game));
+                        }
+                    }));
+                }
+            })).size(500f, 110f).pad(0f, 10f, 0f, 10f);
+        }
+        store.add(button("Restore purchase", new Runnable() {
+            @Override public void run() {
+                status.setText("Checking purchases...");
+                game.store.restorePurchases();
+            }
+        })).size(500f, 110f).pad(0f, 10f, 0f, 10f);
+        if (game.ads.isPrivacyOptionsRequired() && !game.isFullGame()) {
+            store.add(button("Privacy options", new Runnable() {
                 @Override public void run() {
                     game.ads.showPrivacyOptions();
                 }
-            })).size(720f, 110f);
-            root.row();
+            })).size(500f, 110f).pad(0f, 10f, 0f, 10f);
         }
+        root.add(store);
+        root.row();
         root.add(button("Back", new Runnable() {
             @Override public void run() {
                 game.setScreen(new MenuScreen(game));
             }
         })).size(420f, 110f).padTop(16f);
+        root.row();
+        status = new Label("", game.skin);
+        root.add(status);
+        seenSerial = game.storeStatusSerial();
 
         stage.addActor(root);
     }
@@ -108,6 +133,10 @@ public class SettingsScreen extends ScreenAdapter {
     public void render(float delta) {
         Gdx.gl.glClearColor(0f, 0f, 0f, 1f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+        if (game.storeStatusSerial() != seenSerial) {
+            seenSerial = game.storeStatusSerial();
+            status.setText(game.storeStatus());
+        }
         stage.act(delta);
         stage.draw();
     }

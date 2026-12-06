@@ -58,11 +58,32 @@ public class GameOverScreen extends ScreenAdapter {
         // Original c.Caf: "<" when the player was defeated, ">" otherwise; both
         // run the same continue (DEFCON++ only if not defeated, reset, save, prep).
         final boolean playerDefeated = match.player().defeated();
-        root.add(button(playerDefeated ? "<" : ">", new Runnable() {
+        TextButton next = button(playerDefeated ? "<" : ">", new Runnable() {
             @Override public void run() {
                 nextRound();
             }
-        })).colspan(2).size(150f, 120f).padTop(16f);
+        });
+        if (game.isFullGame()) {
+            root.add(next).colspan(2).size(150f, 120f).padTop(16f);
+        } else {
+            // Free game: the unlock offer sits next to continue, on the results
+            // screen itself. The capped interstitial only comes after continue,
+            // so the two never land back to back.
+            Table row = new Table();
+            TextButton unlock = button("Unlock the full war", new Runnable() {
+                @Override public void run() {
+                    game.setScreen(new UnlockScreen(game, new Runnable() {
+                        @Override public void run() {
+                            game.setScreen(new GameOverScreen(game, match));
+                        }
+                    }));
+                }
+            });
+            unlock.getLabel().setColor(1f, 0.9f, 0.2f, 1f);
+            row.add(unlock).size(640f, 120f).padRight(40f);
+            row.add(next).size(150f, 120f);
+            root.add(row).colspan(2).padTop(16f);
+        }
 
         stage.addActor(root);
     }
