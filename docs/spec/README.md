@@ -15,3 +15,5 @@ Conventions
   says where a number came from. UNVERIFIED = not confirmed, do not rely on it.
 
 Sections (this file is the index; sections are added as they are finished)
+
+- [01-screens-and-flow.md](01-screens-and-flow.md): every screen, button and the screen order
