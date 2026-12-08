@@ -37,13 +37,13 @@ Any locked item (free tier) --tap--> Unlock screen --Back/Continue--> the screen
 - Title "Global Nuclear War" (large). Under it a 2x2 grid of large buttons
   (each 620 x 200): New game, Continue game, Settings, Help.
 - If the debug "AI off" switch is on, a yellow "AI OFF" note appears under the
-  grid (debug only, see 10-parity-tests).
+  grid (debug only, see 10-godot-plan-and-parity).
 - New game -> Slots screen in "new game" mode.
 - Continue game -> Slots screen in "continue" mode.
 - Settings -> Settings screen.
 - Help -> currently does nothing (the original game had a five-page
   tutorial; its text exists as an asset but is not wired up). DECISION NEEDED
-  (see 11-decisions): build a Help screen or drop the button.
+  (see 11-decisions-and-unverified): build a Help screen or drop the button.
 - Free-tier banner ad strip at the bottom (see 08).
 
 ## 3. Settings
@@ -136,7 +136,7 @@ Slot description text
   - "At least one city is added but there're no silos. Add at least on silo/bomber/submarine"
     (original wording, typo "on" kept)
   - "There're points avaiable for nuclear arsenal or cities." (some but not
-    all points spent; "avaiable" is an original typo, see 11-decisions)
+    all points spent; "avaiable" is an original typo, see 11-decisions-and-unverified)
   - "You can choose new alliance." (alliances open and not free tier)
   - "You cannot start a new DEFCON." (the arsenal is invalid, see 04)
 - "Back" (280 x 110) -> Menu (nothing is saved by Back).
