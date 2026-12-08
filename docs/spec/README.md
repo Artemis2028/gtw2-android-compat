@@ -17,3 +17,9 @@ Conventions
 Sections (this file is the index; sections are added as they are finished)
 
 - [01-screens-and-flow.md](01-screens-and-flow.md): every screen, button and the screen order
+- [02-world-and-nations.md](02-world-and-nations.md): map space, six sides, region table, geography, spots, named cities
+- [03-weapons-and-units.md](03-weapons-and-units.md): city/silo/sub/bomber/missile rules, flight times, impact, tap/launch rules
+- [04-arsenal-and-deployment.md](04-arsenal-and-deployment.md): points, picker, auto-deploy formulas, measured setups
+- [05-battle.md](05-battle.md): countdown, speeds, budget, impact math, AI, win/lose
+- [06-alliances-and-defcon.md](06-alliances-and-defcon.md): DEFCON counter, ally pools and picks
+- [measure-reference-build.txt](measure-reference-build.txt): raw measured setup output cited by 04
