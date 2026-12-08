@@ -62,7 +62,14 @@ Messages shown on the Unlock screen: latest store status string.
 
 ## 5. Unlock screen
 
-Primary button "Unlock full game" (starts the purchase; shows the store's
-formatted price if available), "Restore purchase" (re-queries purchases),
-Back. Status text line shows results (purchased, restored, nothing to
-restore, pending, errors). Details of wording are in the string table (09).
+Title "Unlock the full war". Bullet lines (each prefixed "+ "): "Every nation,
+as player and as opponent"; "Alliances for you and for the enemy"; "No ads".
+Line: "One-time purchase. Restore it any time from Settings." Buy button:
+"Unlock full game" (with " - <price>" appended once the store has returned a
+price; after purchase it reads "Full game unlocked"). Small button "Restore
+purchase". A status line shows the latest store message ("Opening Google
+Play...", "Checking purchases...", then purchased / restored / nothing to
+restore / pending / error text from the store layer). Back button reads
+"Back", or "Continue" once the full game is owned (it then returns to what
+the player was doing). No banner on this screen. The Alliances button on
+Prep and locked nation tiles open this screen for free players.

@@ -24,4 +24,7 @@ Sections (this file is the index; sections are added as they are finished)
 - [06-alliances-and-defcon.md](06-alliances-and-defcon.md): DEFCON counter, ally pools and picks
 - [07-saves-and-settings.md](07-saves-and-settings.md): settings keys, save contents and timing
 - [08-monetization.md](08-monetization.md): free tier, banner/interstitial rules, consent, IAP
+- [09-assets.md](09-assets.md): asset inventory, original vs ours, replacement plan
+- [10-godot-plan-and-parity.md](10-godot-plan-and-parity.md): Godot 4 notes, plugins, iOS needs, parity test plan
+- [11-decisions-and-unverified.md](11-decisions-and-unverified.md): owner decisions, quirks, UNVERIFIED list
 - [measure-reference-build.txt](measure-reference-build.txt): raw measured setup output cited by 04
