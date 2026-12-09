@@ -77,7 +77,7 @@ New game mode
 - "Difficulty: <LEVEL>" label with a "Cycle difficulty" button (520 x 80)
   that cycles EASY -> NORMAL -> HARD -> EASY. The initial value is the global
   difficulty from Settings.
-- Hint line: "A used slot is overwritten when the first DEFCON starts."
+- Hint line: "A used slot is overwritten when the first ESCALATION starts."
 - Four buttons, one per slot 1..4. Caption is the slot description (below).
 - Tapping a slot: remembers it as the current slot, stores the chosen
   difficulty as the global difficulty and as the difficulty of the game in
@@ -88,7 +88,7 @@ Continue mode
   the line "No saved games" is shown.
 - One button per slot that holds a game: Autosave first, then slots 1..4.
   Empty slots are not listed.
-- Tapping loads that game: restores both sides, DEFCON number and difficulty,
+- Tapping loads that game: restores both sides, Escalation number and difficulty,
   and goes to Prep. Loading failure shows "Load failed: <reason>" in the
   status line.
 - A save that needs the full game (free tier) is listed with the suffix
@@ -96,9 +96,9 @@ Continue mode
 
 Slot description text
 - Empty: "Slot 2: empty".
-- Used: "Slot 2: USA vs RUSSIA  DEFCON 3  HARD  2026-10-17 14:05" i.e. slot
+- Used: "Slot 2: USA vs RUSSIA  ESCALATION 3  HARD  2026-10-17 14:05" i.e. slot
   name ("Autosave" or "Slot N"), the two side names (underscores shown as
-  spaces), two spaces, "DEFCON <n>", two spaces, the difficulty, two spaces,
+  spaces), two spaces, "ESCALATION <n>", two spaces, the difficulty, two spaces,
   save time as year-month-day hour:minute (24h, local time).
 - A save without a time stamp (written by the original game) ends with
   "(older save)" instead of a time and uses the global difficulty.
@@ -113,7 +113,7 @@ Slot description text
   The label is the side name in capitals, tinted in the side's color.
 - On the opponent screen the already chosen player side has no button (an
   empty gap) and its silhouette is drawn gray.
-- Picking on the player screen creates a new game with that side (DEFCON 0)
+- Picking on the player screen creates a new game with that side (Escalation 0)
   and opens the opponent screen. Picking the opponent adds the second side and
   opens Prep. The player's side can never be picked as opponent.
 - "Back" (280 x 90): from opponent -> player screen; from player -> Menu.
@@ -123,10 +123,10 @@ Slot description text
   the Unlock screen (its Back returns to the same pick screen). Their
   silhouettes are also dimmed to 40%.
 
-## 6. Prep screen (before every DEFCON round)
+## 6. Prep screen (before every Escalation round)
 
 - Title "<PLAYER> VS <OPPONENT>" in capitals (e.g. "USA VS RUSSIA").
-- Big button "Start" / second line "DEFCON <n>" (520 x 180).
+- Big button "Start" / second line "ESCALATION <n>" (520 x 180).
 - Two buttons (420 x 160): "Arsenal" and "Alliances". In the free tier the
   second reads "Alliances" / "(full game)" and opens the Unlock screen.
 - A hint paragraph (wrapped, 1400 wide). Lines, in this order, when they apply:
@@ -138,7 +138,7 @@ Slot description text
   - "There're points avaiable for nuclear arsenal or cities." (some but not
     all points spent; "avaiable" is an original typo, see 11-decisions-and-unverified)
   - "You can choose new alliance." (alliances open and not free tier)
-  - "You cannot start a new DEFCON." (the arsenal is invalid, see 04)
+  - "You cannot start a new ESCALATION." (the arsenal is invalid, see 04)
 - "Back" (280 x 110) -> Menu (nothing is saved by Back).
 - Start: if the arsenal is invalid the hint refreshes and nothing happens.
   Otherwise the game is saved (current slot plus autosave), the round is set
@@ -174,7 +174,7 @@ Yield editor (see 04 for the exact spend/refund rules)
 - Full-world outline map, each region tinted with its owner's color (gray when
   unowned). Header: "<" (to Prep) and a title: "CHOOSE ALLIANCE" when a pick
   is available, else "ALLIANCES MAP" with the note "(No alliances avaiable at
-  this defcon level)".
+  this escalation level)".
 - Candidate regions show a marker. Tapping within 50 map units of a marker
   picks that region as an ally: the region becomes yours, markers refresh, and
   the click plays. Rules for who is offered and how many picks: 06-alliances.
@@ -198,13 +198,13 @@ Full spec in 05-battle. Screen elements:
 
 ## 10. Game Over
 
-- Title "DEFCON <n>", the line "Losses:", then for each side (player first):
+- Title "ESCALATION <n>", the line "Losses:", then for each side (player first):
   - side name, and in yellow the word "Defated" (original typo, kept) when that
     side is defeated;
   - rows: Launches "<a>/<b>", Casualties "<n> mln", Cities "<n>" (destroyed),
     Silos "<n> MT", Submarines "<n> MT", Bombers "<n> MT" (megatons lost).
 - Continue button: ">" when the player is not defeated, "<" when defeated
-  (150 x 120). Both do the same thing: advance (DEFCON +1 only if the player
+  (150 x 120). Both do the same thing: advance (Escalation +1 only if the player
   was not defeated), reset both sides, save, open Prep.
 - Free tier: next to continue a yellow "Unlock the full war" button (640 x 120)
   opens the Unlock screen; its Back returns to this results screen.

@@ -88,11 +88,11 @@ Battle (05)
 - P20 Impact on already-destroyed target spends the warhead and shows a flash
   but changes nothing else.
 
-DEFCON and alliances (06)
-- P21 Win -> DEFCON +1 and sheets reset; loss -> same DEFCON, allies kept.
-- P22 At DEFCON n the human may own n allies (not n+1); AI owns exactly n
+Escalation and alliances (06)
+- P21 Win -> Escalation +1 and sheets reset; loss -> same Escalation, allies kept.
+- P22 At Escalation n the human may own n allies (not n+1); AI owns exactly n
   (after assignment) and never a human-owned region or the human's home.
-- P23 Pools: at DEFCON 8 no superpower home is offered; at 9 the other
+- P23 Pools: at Escalation 8 no superpower home is offered; at 9 the other
   superpowers appear.
 - P24 Free tier: no alliance pick offered; AI gets no allies.
 

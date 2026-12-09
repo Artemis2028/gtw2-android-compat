@@ -96,9 +96,9 @@ no saving of missiles, no use of alliance info.
   subtracted when missiles land, so a side with everything already fired and
   in the air is not yet defeated until its last warhead lands.
 - If the human is defeated: Game Over screen shows "Defated" (original
-  spelling) and Continue replays the same DEFCON with the same allies.
+  spelling) and Continue replays the same Escalation level with the same allies.
   Otherwise the human won: Game Over shows the victory result and Continue
-  goes to DEFCON + 1 (see 06).
+  goes to Escalation + 1 (see 06).
 - "Win by destroying all enemy cities" and "lose by running out of weapons"
   are both in the rules above; there is no draw handling beyond both flags
   being true at once (then the human counts as defeated).
@@ -109,4 +109,4 @@ no saving of missiles, no use of alliance info.
 Leaving a battle (Quit) or the app being closed writes the autosave only at
 the points listed in 07; the battle itself (units in flight, positions, ammo)
 is NOT saved. UNVERIFIED whether resume mid-battle exists; as built, a saved
-game reloads at the Prep screen of the stored DEFCON (07).
+game reloads at the Prep screen of the stored Escalation level (07).

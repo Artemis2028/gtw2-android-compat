@@ -34,7 +34,7 @@ Contents:
   USA, RUSSIA, CHINA, EUROPE, AFRICA, SOUTH_AMERICA).
 - `<p>player.N.country` = comma-separated region ids owned by side N (home
   first, then extra homes, then allies in pick order), trailing comma kept.
-- `<p>defcon` = round counter.
+- `<p>defcon` = round counter (shown to players as "Escalation", D14; the key name is kept so old saves load).
 - `<p>save.time` = epoch milliseconds (string); `<p>save.level` = difficulty
   name. Missing both = "older save".
 - Arsenal sheet per side, keys `<p>N.<SIDE>.AB.<ROW>.m5|m10|m15` for ROW in
@@ -47,13 +47,13 @@ flight, ticker, speed override. A saved game is always a Prep-screen state.
 When saved:
 1. On Start in the Prep screen: into the game's own slot and the autosave
    (the sheet as the player left it, before units are generated).
-2. After pressing Continue on the Game Over screen (DEFCON updated, sheets
+2. After pressing Continue on the Game Over screen (Escalation updated, sheets
    reset to fresh), into the slot and the autosave, then the Prep screen.
 A new game picks its slot first (Slots screen, 01); picking a used slot
 overwrites it at the next save (UNVERIFIED whether overwriting asks for
 confirmation: the reference build does not ask).
 
-Loading: rebuild the match from the two sides, DEFCON and the region lists,
+Loading: rebuild the match from the two sides, Escalation and the region lists,
 then replace the sheet rows and `points` with the saved ones (the counters
 come from regions). Difficulty = the save's level. Go to Prep (01).
 

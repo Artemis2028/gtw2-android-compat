@@ -1,10 +1,11 @@
-# 06. DEFCON and alliances
+# 06. Escalation and alliances
 
-## 1. What DEFCON is
+## 1. What Escalation is
+Owner decision D14 (Dec 9, 2026): players see this counter as **Escalation**, not DEFCON, because real DEFCON only runs 5 to 1. The rules below are unchanged. The internal name and the save key stay `defcon`.
 
-DEFCON is a round counter that starts at 0 and goes up by 1 every time the
+Escalation is a round counter that starts at 0 and goes up by 1 every time the
 human **wins** a battle (never down; a loss repeats the same number). The Prep
-Start button reads "DEFCON n". It has **no stages, named levels, timers or
+Start button reads "ESCALATION n". It has **no stages, named levels, timers or
 triggers** and no effect other than: (a) how many alliance picks are open and
 how many allies the AI gets (both equal n), (b) at n >= 9 the other
 superpowers become available as allies. No maximum is enforced (UNVERIFIED
